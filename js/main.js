@@ -167,9 +167,34 @@ function setWho(k, anim) {
 $$('[data-who]').forEach((b) => b.addEventListener('click', () => setWho(b.dataset.who, true)));
 setWho('etr', false);
 const tip = $('#tip'), map = $('#frMap');
-const markSeen = (g) => g.classList.add('seen');
-const showTip = (g) => { const [t, d] = g.dataset.t.split('|'); tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = t; tip.append(b, d); const r = g.getBoundingClientRect(), m = map.getBoundingClientRect(); tip.style.left = Math.max(0, Math.min(m.width - tip.offsetWidth - 4, r.left - m.left - 120)) + 'px'; tip.style.top = (r.top - m.top + 34) + 'px'; tip.classList.add('on'); say(t + ' : regarde !'); };
-$$('.hot').forEach((g) => { g.addEventListener('mouseenter', () => { showTip(g); markSeen(g); }); g.addEventListener('focus', () => { showTip(g); markSeen(g); }); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showTip(g); markSeen(g); } }); g.addEventListener('click', () => { showTip(g); markSeen(g); }); g.addEventListener('mouseleave', () => tip.classList.remove('on')); g.addEventListener('blur', () => tip.classList.remove('on')); });
+const hots = $$('.hot'), hsN = $('#hsN'), hsHint = $('#hsHint'), tipB = tip.querySelector('b'), tipS = tip.querySelector('span');
+let pinned = null;
+const markSeen = (g) => {
+  if (g.classList.contains('seen')) return; g.classList.add('seen');
+  const n = $$('.hot.seen').length; hsN.textContent = n + '/' + hots.length;
+  if (hasG && !reduce) gsap.fromTo(hsN, { scale: 1.5 }, { scale: 1, duration: .45, ease: 'back.out(3)', overwrite: true });
+  if (n === hots.length) { hsHint.classList.add('done'); hsHint.firstElementChild.textContent = '✓'; hsHint.children[1].textContent = 'Bravo, tout est découvert !'; }
+};
+const showTip = (g) => {
+  const [t, d] = g.dataset.t.split('|'); tipB.textContent = t; tipS.textContent = d;
+  tip.classList.remove('on', 'up'); void tip.offsetWidth;
+  const c = g.querySelector('circle.c').getBoundingClientRect(), m = map.getBoundingClientRect();
+  const cx = c.left + c.width / 2 - m.left, cy = c.top + c.height / 2 - m.top, w = tip.offsetWidth, h = tip.offsetHeight;
+  const left = Math.max(0, Math.min(m.width - w, cx - w / 2)), up = cy + 22 + h > m.height && cy - 22 - h > 0;
+  tip.style.left = left + 'px'; tip.style.top = (up ? cy - 22 - h : cy + 22) + 'px';
+  tip.style.setProperty('--ax', Math.max(18, Math.min(w - 18, cx - left)) + 'px');
+  tip.classList.toggle('up', up); tip.classList.add('on'); say(t + ' : regarde !');
+};
+const closeTip = () => { pinned = null; tip.classList.remove('on'); };
+const pin = (g) => { if (pinned === g) { closeTip(); return; } pinned = g; showTip(g); markSeen(g); };
+hots.forEach((g) => {
+  g.addEventListener('mouseenter', () => { if (!pinned) showTip(g); });
+  g.addEventListener('mouseleave', () => { if (!pinned) tip.classList.remove('on'); });
+  g.addEventListener('click', (e) => { e.stopPropagation(); pin(g); });
+  g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pin(g); } if (e.key === 'Escape') closeTip(); });
+  g.addEventListener('blur', () => { if (pinned === g) closeTip(); });
+});
+document.addEventListener('click', () => { if (pinned) closeTip(); });
 
 /* ---------- paradoxe ---------- */
 const split = $('.split'), slide = $('#slide');
@@ -509,11 +534,16 @@ if (hasG) {
     kShown.L = 0; kShown.e = 0; $('#kL').textContent = '0 L'; $('#kEur').textContent = '+ 0 €'; gsap.set('#gauge', { attr: { y: 210, height: 0 } });
 
     const lE = $('#jEff').getTotalLength(), lM = $('#jEmi').getTotalLength();
+    /* l'avion suit la pointe de la courbe des émissions, nez dans la pente */
+    const jEmi = $('#jEmi'), jPl = $('#jPlane'), jp = { d: 0 };
+    const flyPlane = () => { const L = lM * jp.d, a = jEmi.getPointAtLength(L), b = jEmi.getPointAtLength(Math.min(lM, L + 2)), c = L + 2 > lM ? jEmi.getPointAtLength(L - 2) : a;
+      const ang = L + 2 > lM ? Math.atan2(a.y - c.y, a.x - c.x) : Math.atan2(b.y - a.y, b.x - a.x); jPl.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ') rotate(' + (ang * 180 / Math.PI).toFixed(1) + ')'); };
+    gsap.set(jPl, { opacity: 0 }); flyPlane();
     gsap.set('#jEff', { strokeDasharray: lE, strokeDashoffset: lE }); gsap.set('#jEmi', { strokeDasharray: lM, strokeDashoffset: lM });
     gsap.timeline({ scrollTrigger: { trigger: '#jevons', start: 'top top', end: '+=150%', scrub: 1, pin: true, invalidateOnRefresh: true, onUpdate: (st) => { const p = st.progress; $('#j1').classList.toggle('on', p > .05); $('#j2').classList.toggle('on', p > .4); $('#j3').classList.toggle('on', p > .7); } } })
       .to('#jEff', { strokeDashoffset: 0, duration: 1 }).from('#tEff', { opacity: 0, duration: .3 }, '-=.3')
       .to({}, { duration: .4 })
-      .to('#jEmi', { strokeDashoffset: 0, duration: 1.2 }).from('#tEmi', { opacity: 0, duration: .3 }, '-=.3').from('#jPlane', { x: -400, y: 280, opacity: 0, duration: 1.2 }, '<-1');
+      .to('#jEmi', { strokeDashoffset: 0, duration: 1.2 }).to(jp, { d: 1, duration: 1.2, onUpdate: flyPlane }, '<').to('#jPlane', { opacity: 1, duration: .15 }, '<').from('#tEmi', { opacity: 0, duration: .3 }, '-=.3');
     gsap.from('.pc', { y: -300, rotate: () => gsap.utils.random(-30, 30), opacity: 0, stagger: .12, duration: .8, ease: 'back.out(1.4)', scrollTrigger: { trigger: '#deck', start: 'top 75%' }, onComplete: () => restack(true) });
 
     const nt = gsap.timeline({ scrollTrigger: { trigger: '#night', start: 'top top', end: '+=160%', scrub: 1, pin: true, invalidateOnRefresh: true } });

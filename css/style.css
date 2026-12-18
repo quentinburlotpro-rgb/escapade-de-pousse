@@ -531,3 +531,16 @@ body>:is(section,header,footer),main>section{overflow-x:clip}
 /* petit rebond du billet choisi, sans toucher à son inclinaison */
 @keyframes destPop{0%{scale:.9}60%{scale:1.04}100%{scale:1}}
 .dest button.pop{animation:destPop .45s cubic-bezier(.3,1.6,.5,1)}
+
+/* carte France : consigne 0/4 et fenêtres de contexte */
+.frcol{display:flex;flex-direction:column;align-items:center;gap:14px}
+#france .hshint{margin:0}.hshint b{display:inline-block;min-width:3ch;text-align:center;padding:2px 8px;border-radius:999px;background:#AEC5A2;border:2px solid var(--ink);font-variant-numeric:tabular-nums}
+.hshint.done{background:#AEC5A2}.hshint.done b{background:#EDCB6E}.hshint.done i{background:#EDCB6E;color:var(--ink)}
+.tip{width:min(270px,calc(100% - 8px));max-width:none;transform-origin:var(--ax,50%) 0;transform:translateY(8px) scale(.92);transition:opacity .22s ease,transform .28s cubic-bezier(.34,1.56,.64,1);z-index:4;line-height:1.4}
+.tip.up{transform-origin:var(--ax,50%) 100%;transform:translateY(-8px) scale(.92)}
+.tip.on{transform:none}
+.tip::before{content:"";position:absolute;left:var(--ax,50%);top:-10px;width:14px;height:14px;margin-left:-8px;background:var(--paper);border:3px solid var(--ink);border-right:0;border-bottom:0;transform:rotate(45deg);border-radius:3px 0 0 0}
+.tip.up::before{top:auto;bottom:-10px;transform:rotate(225deg)}
+.tip b,.tip span{display:block;opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s}
+.tip.on b{opacity:1;transform:none;transition-delay:.08s}.tip.on span{opacity:1;transform:none;transition-delay:.18s}
+@media (prefers-reduced-motion:reduce){.tip,.tip b,.tip span{transition:none}}
