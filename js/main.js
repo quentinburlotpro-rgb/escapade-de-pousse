@@ -38,7 +38,15 @@ const flows = [['M-40 60 Q120 60 262 140', 1], ['M560 40 Q400 60 262 140', 1], [
 $('#flows').innerHTML = flows.map(([d, e]) => `<path d="${d}" data-e="${e}" stroke="${e ? '#2F5D46' : '#FBF6EA'}"/>`).join('');
 
 /* ---------- traits qui frémissent ---------- */
-if (!reduce) { const ts = $$('.bt'); let k = 1; setInterval(() => { k = k % 4 + 1; ts.forEach((t, i) => t.setAttribute('seed', k + i * 7)); }, 130); }
+/* un seul filtre change de graine ; on le fige pendant le scroll et quand l'onglet est caché */
+if (!reduce) {
+  const ts = $$('.bt'); let k = 1, scrolling = 0;
+  addEventListener('scroll', () => { clearTimeout(scrolling); scrolling = setTimeout(() => { scrolling = 0; }, 160); }, { passive: true });
+  setInterval(() => { if (scrolling || document.hidden) return; k = k % 4 + 1; ts.forEach((t, i) => t.setAttribute('seed', k + i * 7)); }, 140);
+}
+/* boucles infinies : elles ne tournent que quand leur zone est à l'écran */
+const whileVisible = (el, run) => { if (!el) return; let on = false; new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v !== on) { on = v; run(v); } }, { rootMargin: '80px' }).observe(el); };
+const pauseOffscreen = (el, tweens) => whileVisible(el, (v) => tweens.forEach((t) => (v ? t.resume() : t.pause())));
 
 /* ---------- mascotte ---------- */
 const bubble = $('#bubble');
@@ -63,7 +71,7 @@ function emo(k) { if (!k || k === curEmo || !EMO[k]) return; curEmo = k; const [
       pl.style.transform = `translate(${ox + (x - VB[0]) * s - pw / 2}px, ${oy + (y - VB[1]) * s - ph / 2}px) rotate(${g}deg) scale(${flip * f}, ${f})`;
       orb.classList.toggle('front', Math.sin(a) >= 0);
     };
-    if (reduce) place(T / 4); else { const loop = (t) => { place(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+    if (reduce) place(T / 4); else { let raf = 0; const loop = (t) => { place(t); raf = requestAnimationFrame(loop); }; whileVisible(gw, (v) => { cancelAnimationFrame(raf); if (v) raf = requestAnimationFrame(loop); }); }
   }
 }
 /* indice « Descends » de l'accueil */
@@ -138,12 +146,13 @@ if (hasG && !reduce) {
 {
   const cv = $('#swarm'), ctx = cv.getContext('2d'), img = new Image(); img.src = 'assets/avion.svg';
   let W = 0, H = 0, planes = [], on = false, raf;
-  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
   const spawn = (fresh) => { const s = 16 + Math.random() * 32, v = .6 + Math.random() * 1.6; if (fresh) return { x: Math.random() * W * 1.1 - 40, y: Math.random() * H * 1.1, s, v }; return Math.random() < .45 ? { x: -60 - Math.random() * 120, y: Math.random() * H * 1.15, s, v } : { x: Math.random() * W * 1.05 - 60, y: H + 30 + Math.random() * 120, s, v }; };
-  const draw = () => { ctx.clearRect(0, 0, W, H); for (const p of planes) { p.x += p.v * 2; p.y -= p.v * .9; if (p.x > W + 60 || p.y < -40) Object.assign(p, spawn(false)); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(-.38); ctx.globalAlpha = .55 + p.s / 100; ctx.drawImage(img, -p.s, -p.s / 2, p.s * 2, p.s); ctx.restore(); } raf = requestAnimationFrame(draw); };
-  const start = () => { if (on) return; on = true; size(); if (!planes.length) planes = Array.from({ length: Math.max(180, Math.min(380, Math.round(W * H / 2400))) }, () => spawn(true)); if (reduce) { ctx.clearRect(0, 0, W, H); for (const p of planes) ctx.drawImage(img, p.x, p.y, p.s * 2, p.s); return; } draw(); };
+  const draw = () => { ctx.clearRect(0, 0, W, H); for (const p of planes) { p.x += p.v * 2; p.y -= p.v * .9; if (p.x > W + 60 || p.y < -40) Object.assign(p, spawn(false)); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(-.38); ctx.globalAlpha = .55 + p.s / 100; ctx.drawImage(spr, -p.s, -p.s / 2, p.s * 2, p.s); ctx.restore(); } raf = requestAnimationFrame(draw); };
+  let spr = img; const bake = () => { const c = document.createElement('canvas'); c.width = 192; c.height = 96; c.getContext('2d').drawImage(img, 0, 0, 192, 96); spr = c; };
+  const start = () => { if (on) return; on = true; size(); if (!planes.length) planes = Array.from({ length: Math.max(120, Math.min(240, Math.round(W * H / 3600))) }, () => spawn(true)); if (reduce) { ctx.clearRect(0, 0, W, H); for (const p of planes) ctx.drawImage(img, p.x, p.y, p.s * 2, p.s); return; } draw(); };
   const stop = () => { on = false; cancelAnimationFrame(raf); };
-  img.onload = () => new IntersectionObserver((e) => (e[0].isIntersecting ? start() : stop()), { threshold: .05 }).observe(cv);
+  img.onload = () => { bake(); new IntersectionObserver((e) => (e[0].isIntersecting ? start() : stop()), { threshold: .05 }).observe(cv); };
   addEventListener('resize', () => { if (on) size(); });
 }
 
@@ -198,7 +207,7 @@ function reveal() {
     .add(() => $$('#ties i').forEach((t, i) => setTimeout(() => t.classList.add('on'), i * 28)), '<');
 }
 $('#reveal').addEventListener('click', reveal); $('#ans').addEventListener('click', reveal);
-if (hasG && !reduce) gsap.to('#qm', { scale: 1.15, rotate: 8, duration: .6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+if (hasG && !reduce) pauseOffscreen($('#qm'), [gsap.to('#qm', { scale: 1.15, rotate: 8, duration: .6, yoyo: true, repeat: -1, ease: 'sine.inOut' })]);
 
 /* ---------- balance ---------- */
 const bal = { d: 1, eq: 'mars' };
@@ -234,9 +243,29 @@ $$('[data-d]').forEach((b) => b.addEventListener('click', () => { bal.d = +b.dat
 $$('[data-eq]').forEach((b) => b.addEventListener('click', () => { bal.eq = b.dataset.eq; $$('[data-eq]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); setBal(true); }));
 setBal(false);
 
+/* curseurs dessinés : la partie remplie suit la valeur */
+const fillRng = (r) => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min)) * 100 + '%');
+const fillAll = () => $$('.rng').forEach(fillRng);
+$$('.rng').forEach((r) => r.addEventListener('input', () => fillRng(r)));
+
 /* ---------- kérosène ---------- */
+const destBtns = $$('#kDest [data-km]');
+function pickDest(b, focus) {
+  destBtns.forEach((x) => { const on = x === b; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; });
+  if (focus) b.focus();
+  if (hasG && !reduce) gsap.fromTo(b, { scale: .9 }, { scale: 1, duration: .45, ease: 'back.out(3)', clearProps: 'scale' });
+  kero(true);
+}
+destBtns.forEach((b, i) => {
+  b.addEventListener('click', () => pickDest(b));
+  b.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); pickDest(destBtns[(i + d + destBtns.length) % destBtns.length], true); }
+  });
+});
 function kero(anim) {
-  const km = +$('#kDest').value * 2, c = +$('#kCons').value, tx = +$('#kTax').value;
+  fillAll();
+  const km = +($('#kDest [aria-checked="true"]') || destBtns[2]).dataset.km * 2, c = +$('#kCons').value, tx = +$('#kTax').value;
   $('#kConsV').textContent = fr(c, 1) + ' L / 100 km'; $('#kTaxV').textContent = fr(tx, 2) + ' € / L';
   const L = km * c / 100, eur = L * tx, h = Math.min(96, eur / 600 * 96);
   const o = { L: +($('#kL').dataset.v || 0), e: +($('#kEur').dataset.v || 0) };
@@ -245,7 +274,7 @@ function kero(anim) {
   if (hasG && !reduce && anim) { gsap.to(o, { L, e: eur, duration: .9, ease: 'power2.out', onUpdate: paint }); gsap.to('#gauge', { attr: { y: 210 - h, height: h }, duration: .9, ease: 'power2.out' }); }
   else { o.L = L; o.e = eur; paint(); $('#gauge').setAttribute('y', 210 - h); $('#gauge').setAttribute('height', h); }
 }
-['#kDest', '#kCons', '#kTax'].forEach((s) => $(s).addEventListener('input', () => kero(true)));
+['#kCons', '#kTax'].forEach((s) => $(s).addEventListener('input', () => kero(true)));
 kero(false);
 
 /* ---------- carrousel de cartes postales ---------- */
@@ -350,7 +379,7 @@ paintBag(null);
 /* ---------- photos : compteur, balance, galerie Cloud ---------- */
 const PH = { photoMo: 4, videoMoMin: 350, gGo: 49.4, gTgv: 3.5, ref: 429 * 3.5 / 1000, net: '4g' };
 function photos(anim) {
-  const n = +$('#phN').value, v = +$('#phV').value, d = +$('#phD').value;
+  fillAll(); const n = +$('#phN').value, v = +$('#phV').value, d = +$('#phD').value;
   const go = d * (n * PH.photoMo + v * PH.videoMoMin) / 1000, kg = go * PH.gGo / (PH.net === 'wifi' ? 3 : 1) / 1000, km = kg * 1000 / PH.gTgv;
   $('#phNetT').textContent = PH.net === 'wifi' ? 'Wi-Fi' : '4G';
   $('#phNv').textContent = n; $('#phVv').textContent = v + ' min'; $('#phDv').textContent = d + (d > 1 ? ' jours' : ' jour');
@@ -432,7 +461,7 @@ if (hasG) {
   if (!reduce) {
     const h = $('#heroT'); h.innerHTML = h.textContent.split(' ').map((w) => `<span style="display:inline-block;white-space:nowrap">${[...w].map((c) => `<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
     gsap.from('#heroT .ch', { y: -80, rotate: () => gsap.utils.random(-40, 40), opacity: 0, duration: .9, ease: 'bounce.out', stagger: .035, delay: .2 });
-    gsap.to('#gl', { y: 8, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    pauseOffscreen($('.globe'), [gsap.to('#gl', { y: 8, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' })]);
     $$('.band h2, .band .lead').forEach((el) => gsap.from(el, { y: 40, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
 
     const rn = { v: 0 }; gsap.to(rn, { v: 230409, duration: 2.4, ease: 'power3.out', scrollTrigger: { trigger: '#record', start: 'top 65%' }, onUpdate: () => { $('#rnum').textContent = fr(rn.v); } });
@@ -442,9 +471,8 @@ if (hasG) {
     const pie = { a: 0 }; gsap.to(pie, { a: 11, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '#pie', start: 'top 85%' }, onUpdate: () => { const r = pie.a / 100 * 2 * Math.PI, x = 110 + 90 * Math.sin(r), y = 110 - 90 * Math.cos(r); $('#pie').setAttribute('d', `M110 110 L110 20 A90 90 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)} Z`); } });
     gsap.timeline({ scrollTrigger: { trigger: '#crowd', start: 'top 80%' } }).from('#crowd .pp', { scale: 0, opacity: 0, stagger: .015, duration: .3, transformOrigin: '50% 50%' }).to('#giant', { x: 130, y: 90, scale: 6, transformOrigin: '50% 50%', duration: 1.2, ease: 'back.out(1.6)' }).to('#crowd .pp', { opacity: .35, duration: .6 }, '<');
 
-    $$('#flows path').forEach((p) => { gsap.to(p, { strokeDashoffset: -72, duration: 2, ease: 'none', repeat: -1 }); });
+    pauseOffscreen($('#frMap'), [...$$('#flows path').map((p) => gsap.to(p, { strokeDashoffset: -72, duration: 2, ease: 'none', repeat: -1 })), gsap.to('.ping', { attr: { r: 34 }, opacity: 0, duration: 1.6, repeat: -1, ease: 'power1.out', stagger: .4 })]);
     gsap.from('#flows path', { opacity: 0, stagger: .1, duration: .6, scrollTrigger: { trigger: '#frMap', start: 'top 75%' } });
-    gsap.to('.ping', { attr: { r: 34 }, opacity: 0, duration: 1.6, repeat: -1, ease: 'power1.out', stagger: .4 });
 
     const sv = { v: 88 }; gsap.to(sv, { v: 50, duration: 2, ease: 'elastic.out(1,.6)', scrollTrigger: { trigger: '.split', start: 'top 60%' }, onUpdate: () => { setX(sv.v); slide.value = sv.v; } });
     const pr = { v: 0 }; gsap.to(pr, { v: 350, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: '.ticket', start: 'top 85%' }, onUpdate: () => { $('#price').textContent = '− ' + fr(pr.v) + ' €'; } });
@@ -466,7 +494,7 @@ if (hasG) {
       .to('#mFade', { opacity: 0, y: -40, duration: .3 }, 1).to('#inTrain', { opacity: 1, duration: .3 }, 1.1)
       .to('#ntrain', { xPercent: () => (innerWidth / $('#ntrain').clientWidth) * 100 + 5, ease: 'power2.in', duration: 1 }, 1.6)
       .to('#mFade', { opacity: 1, y: 0, duration: .3 }, 2.5);
-    gsap.to('#wins rect', { opacity: .4, duration: .7, stagger: { each: .14, repeat: -1, yoyo: true } });
+    pauseOffscreen($('#night'), [gsap.to('#wins rect', { opacity: .4, duration: .7, stagger: { each: .14, repeat: -1, yoyo: true } })]);
     ScrollTrigger.create({ trigger: '#flyg', start: 'top 75%', once: true, onEnter: () => scramble($('#flyg'), 'flygskam', () => setTimeout(() => { $('#flygT').textContent = '… mais aujourd’hui on parle surtout de tågskryt : la fierté de prendre le train.'; scramble($('#flyg'), 'tågskryt'); }, 1400)) });
     { /* hier, aujourd'hui : la carte « hier » arrive, la flèche tourne, puis les lignes de nuit s'allument une à une */
       const n = { v: 2 }, nEl = $('#duelN');
