@@ -527,3 +527,7 @@ body>:is(section,header,footer),main>section{overflow-x:clip}
 /* les interrupteurs gardent leur taille naturelle, même dans une grille */
 .seg{justify-self:start;align-self:start;width:max-content}
 @media (max-width:760px){.seg{width:100%;justify-self:stretch}}
+
+/* petit rebond du billet choisi, sans toucher à son inclinaison */
+@keyframes destPop{0%{scale:.9}60%{scale:1.04}100%{scale:1}}
+.dest button.pop{animation:destPop .45s cubic-bezier(.3,1.6,.5,1)}
