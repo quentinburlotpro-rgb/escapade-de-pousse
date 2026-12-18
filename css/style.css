@@ -524,3 +524,6 @@ body>:is(section,header,footer),main>section{overflow-x:clip}
   #photos .scale{padding:16px}
   #photos .scale>p:not(#phTrain){font-size:14px}
 }
+/* les interrupteurs gardent leur taille naturelle, même dans une grille */
+.seg{justify-self:start;align-self:start;width:max-content}
+@media (max-width:760px){.seg{width:100%;justify-self:stretch}}

@@ -213,9 +213,9 @@ if (hasG && !reduce) pauseOffscreen($('#qm'), [gsap.to('#qm', { scale: 1.15, rot
 const bal = { d: 1, eq: 'mars' };
 function tokens(n, kind) {
   const g = $('#tokens'); g.innerHTML = '';
-  const NS = 'http://www.w3.org/2000/svg', shown = Math.min(n, 30);
-  const ar = kind === 'mars' ? .5 : kind === 'heat' ? .964 : .566, cols = shown <= 3 ? shown : shown <= 8 ? 4 : shown <= 20 ? 5 : 6;
-  const w = Math.min(kind === 'heat' ? 30 : 40, 92 / cols), h = w * ar, gap = 2, x0 = 410 - (cols * w + (cols - 1) * gap) / 2;
+  const NS = 'http://www.w3.org/2000/svg', shown = 1; /* une seule icône lisible : le nombre exact est écrit sous le plateau */
+  const ar = kind === 'mars' ? .5 : kind === 'heat' ? .964 : .566, cols = shown <= 3 ? shown : 3;
+  const w = kind === 'heat' ? 46 : 70, h = w * ar, gap = 3, x0 = 410 - (cols * w + (cols - 1) * gap) / 2;
   for (let i = 0; i < shown; i++) {
     const el = document.createElementNS(NS, kind === 'mars' ? 'image' : 'use');
     const x = x0 + (i % cols) * (w + gap), y = 131 - (Math.floor(i / cols) + 1) * (h + gap);
@@ -228,8 +228,8 @@ function setBal(anim) {
   $('#destKm').textContent = fr(km); $('#destT').textContent = t < .5 ? fr(t * 1000) + ' kg' : (t === 1 ? '' : '≈ ') + fr(t, t === 1 ? 0 : 1) + ' t';
   $('#lblL').textContent = 'Paris–' + name;
   const v = { mars: t / .077, heat: t, car: t / .00022 }[bal.eq];
-  const txt = { mars: '= ' + fr(v) + (Math.round(v) > 1 ? ' allers-retours' : ' aller-retour') + ' Paris–Marseille en avion', heat: '= ' + (v < 1 ? 'environ ' + fr(v * 12) + ' mois' : fr(v, 1) + ' an' + (v >= 2 ? 's' : '')) + ' de chauffage d’un petit appartement', car: '≈ ' + fr(Math.round(v / 50) * 50) + ' km en voiture thermique' }[bal.eq];
-  $('#eqOut').textContent = txt; $('#lblR').textContent = bal.eq === 'car' ? fr(Math.round(v / 50) * 50) + ' km' : bal.eq === 'heat' ? (v < 1 ? fr(v * 12) + ' mois' : fr(v, 1) + ' an') : '× ' + fr(v);
+  const txt = { mars: '= ' + fr(v) + (Math.round(v) > 1 ? ' allers-retours' : ' aller-retour') + ' Paris–Marseille en avion', heat: '= ' + (v < 1 ? 'environ ' + fr(v * 12) + ' mois' : fr(v, Math.abs(v - Math.round(v)) < .05 ? 0 : 1) + ' an' + (v >= 2 ? 's' : '')) + ' de chauffage d’un petit appartement', car: '≈ ' + fr(Math.round(v / 50) * 50) + ' km en voiture thermique' }[bal.eq];
+  $('#eqOut').textContent = txt; $('#lblR').textContent = bal.eq === 'car' ? fr(Math.round(v / 50) * 50) + ' km' : bal.eq === 'heat' ? (v < 1 ? fr(v * 12) + ' mois' : fr(v, Math.abs(v - Math.round(v)) < .05 ? 0 : 1) + ' an') : '× ' + fr(v);
   tokens(bal.eq === 'mars' ? Math.max(1, Math.round(v)) : bal.eq === 'heat' ? Math.max(1, Math.round(v * 12)) : Math.max(1, Math.round(v / 500)), bal.eq);
   if (!hasG || reduce || !anim) return;
   const tilt = -6 - t * 6;
