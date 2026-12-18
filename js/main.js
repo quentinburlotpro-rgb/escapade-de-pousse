@@ -216,8 +216,10 @@ slide.addEventListener('input', () => setX(slide.value));
     hs.addEventListener('pointerdown', (e) => { down = e.clientX; moved = false; hs.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); });
     hs.addEventListener('pointermove', (e) => { if (down === null) return; if (Math.abs(e.clientX - down) > 4) moved = true; if (moved) { const r = split.getBoundingClientRect(); cur = Math.max(2, Math.min(98, (e.clientX - r.left) / r.width * 100)); setX(cur); slide.value = cur; } });
     const toggle = () => { const pad = Math.max(2, (hs.offsetWidth / 2 + 8) / split.clientWidth * 100); const to = goRight ? 100 - pad : pad; goRight = !goRight; go(to); };
-    hs.addEventListener('pointerup', () => { if (down !== null && !moved) toggle(); else goRight = cur < 50; down = null; });
-    hs.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    const sh = $('#shint'), used = () => sh && sh.classList.add('off');
+    hs.addEventListener('pointerup', () => { used(); if (down !== null && !moved) toggle(); else goRight = cur < 50; down = null; });
+    hs.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); used(); toggle(); } });
+    slide.addEventListener('input', used);
   }
 }
 

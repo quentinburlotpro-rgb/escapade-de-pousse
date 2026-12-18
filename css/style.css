@@ -546,3 +546,11 @@ body>:is(section,header,footer),main>section{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.tip,.tip b,.tip span{transition:none}}
 
 .handle span svg{display:block;width:44%;height:auto;pointer-events:none}
+
+/* paradoxe : indice clic / glisse sous la poignée */
+.shint{position:absolute;left:clamp(140px,var(--x),calc(100% - 140px));top:calc(50% + 54px);translate:-50% 0;z-index:6;display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 14px;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none;transition:opacity .35s,scale .35s}
+.shint svg{flex:none;animation:shTap 1.6s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes shTap{0%,60%,100%{transform:none}30%{transform:translateY(3px) scale(.9)}}
+.shint.off{opacity:0;scale:.85}
+@media (max-width:760px){.shint{top:calc(50% + 44px);font-size:13px;padding:7px 12px}}
+@media (prefers-reduced-motion:reduce){.shint svg{animation:none}}
