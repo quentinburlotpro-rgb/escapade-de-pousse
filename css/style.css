@@ -423,3 +423,18 @@ footer{background:var(--beige);border-top:3px solid var(--ink);padding:clamp(40p
 .lines{padding-top:8px;gap:6px 10px}.lc i{width:11px;height:16px;border-width:2px;border-radius:4px}.lines p{font-size:12.5px}.lines b{font-size:20px}
 .vsb{width:46px;height:46px;margin:-12px auto;rotate:90deg}.vsb svg{width:24px;height:24px}
 }
+
+/* Ticket du kérosène : chaque ligne reste sur une ligne */
+.receipt{min-width:min(290px,100%)}.receipt p span{white-space:nowrap}.receipt .tot{font-size:clamp(20px,1.8vw,26px)}
+/* Accueil : indice « Descends » qui rebondit, disparaît dès qu'on fait défiler */
+.intro{position:relative}
+.cue{position:absolute;left:50%;bottom:clamp(14px,3vh,28px);translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--forest);text-decoration:none;font:700 14px 'Shantell Sans',cursive;transition:opacity .4s,translate .4s}
+.cue svg{width:26px;height:26px;animation:cue 1.4s ease-in-out infinite}
+.cue.off{opacity:0;translate:-50% 12px;pointer-events:none}
+@keyframes cue{50%{transform:translateY(6px)}}
+@media (max-width:760px){.cue{display:none}}
+/* Carnet complet */
+.carnet.full{animation:full .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes full{30%{scale:1.04}}
+/* Accueil : titre sur deux ou trois lignes pour que le bouton reste visible sans défiler */
+@media (min-width:761px){.v3 .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.v3 .hero h1{font-size:clamp(40px,min(5.6vw,8.6vh),84px)}}

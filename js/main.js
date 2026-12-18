@@ -66,6 +66,9 @@ function emo(k) { if (!k || k === curEmo || !EMO[k]) return; curEmo = k; const [
     if (reduce) place(T / 4); else { const loop = (t) => { place(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   }
 }
+/* indice « Descends » de l'accueil */
+{ const cue = $('.cue'); if (cue) { const f = () => cue.classList.toggle('off', scrollY > 60); addEventListener('scroll', f, { passive: true }); f(); } }
+
 /* ---------- Pousse : la mascotte qui suit le scroll ---------- */
 function sayNow() {
   const line = innerHeight * .45; let cur = null;
@@ -406,14 +409,20 @@ cloudPaint();
 let votes = store.get('pousse-carnet', [null, null, null]);
 function paintPolls(animate) {
   $$('#polls .poll').forEach((p, i) => { $$('button', p).forEach((b) => b.setAttribute('aria-pressed', String(votes[i] === +b.dataset.v))); p.classList.toggle('yes', votes[i] === 1); const ok = p.querySelector('.ok'); if (animate === i && hasG && !reduce) gsap.fromTo(ok, { scale: 2.4, rotate: -30, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: .45, delay: .2, ease: 'back.out(2.2)', clearProps: 'transform,opacity' }); });
-  const n = votes.filter((v) => v === 1).length; $('#score').textContent = n + (n > 1 ? ' tampons' : ' tampon') + ' sur 3';
+  const n = votes.filter((v) => v === 1).length; $('#score').textContent = n === 3 ? 'Carnet complet : 3 tampons sur 3 !' : n + (n > 1 ? ' tampons' : ' tampon') + ' sur 3';
+  return n;
 }
 $('#polls').addEventListener('click', (e) => {
   const pb = e.target.closest('button[data-v]');
   if (pb && hasG && !reduce) { const card = pb.closest('.poll'), pin = card.querySelector('.pin'), yesNow = pb.dataset.v === '1', wasYes = card.classList.contains('yes');
     if (yesNow && !wasYes) gsap.fromTo(pin, { y: 0, x: 0, rotate: 0, opacity: 1, visibility: 'visible' }, { y: -70, x: 30, rotate: 40, opacity: 0, duration: .3, ease: 'power2.out', clearProps: 'all' });
     if (!yesNow && wasYes) gsap.fromTo(pin, { y: -46, x: 22, rotate: 18, opacity: 0 }, { y: 0, x: 0, rotate: 0, opacity: 1, duration: .3, delay: .05, ease: 'power3.in', clearProps: 'all' });
-  } const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, v = +b.dataset.v, was = votes[i]; votes[i] = v; store.set('pousse-carnet', votes); paintPolls(v === 1 && was !== 1 ? i : -1); say(v === 1 ? 'Tampon ! Mon carnet se remplit.' : 'Pas de souci, ça viendra peut-être.'); });
+  } const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, v = +b.dataset.v, was = votes[i]; votes[i] = v; store.set('pousse-carnet', votes); const n = paintPolls(v === 1 && was !== 1 ? i : -1);
+  if (n === 3 && v === 1 && was !== 1) { /* carnet complet : on fête ça */
+    say('Carnet complet ! Tu es prêt·e pour des vacances au top.'); emo('ravie');
+    const c = $('.carnet'); c.classList.remove('full'); void c.offsetWidth; c.classList.add('full');
+    setTimeout(() => leafBurst($('#score')), 350);
+  } else say(v === 1 ? 'Tampon ! Mon carnet se remplit.' : 'Pas de souci, ça viendra peut-être.'); });
 paintPolls(-1);
 
 /* ---------- animations au scroll ---------- */

@@ -22,8 +22,3 @@ python3 -m http.server 8000
 ```
 
 Puis ouvrir http://localhost:8000.
-
-## Images
-
-Les photos de `assets/photos/` et le logo `assets/logos/rf.png` sont des images temporaires :
-remplacer chaque fichier par la vraie image, avec le même nom.
