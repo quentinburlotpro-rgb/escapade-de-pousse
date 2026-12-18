@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="146.6 26.6 1476.8 836.7" width="300" height="170">
+<defs><clipPath id="fus"><path d="M300 395 Q236 418 236 455 Q238 482 300 492 Q370 540 540 572 Q800 620 1180 616 Q1450 606 1532 562 Q1612 520 1614 442 Q1610 372 1540 340 Q1470 290 1350 222 Q1200 196 900 236 Q600 276 420 336 Q340 362 300 395 Z"/></clipPath></defs>
+<g stroke="#25392E" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+  <!-- aile arrière -->
+  <path d="M1185 205 C1260 140 1330 100 1400 70 C1470 40 1560 22 1596 56 C1632 96 1572 182 1478 268 L1300 240 Z" fill="#3A5C48"/>
+  <path d="M1200 205 L1345 100 Q1400 84 1412 110 Q1418 132 1338 214 Z" fill="#F7F0E1"/>
+  <path d="M1576 64 Q1566 140 1468 252" stroke="#AEC5A2" stroke-width="10" fill="none" stroke-opacity=".7"/>
+  <!-- dérive -->
+  <path d="M292 392 L200 178 Q188 140 226 130 Q300 108 380 124 Q440 140 500 225 L578 296 Z" fill="#3A5C48"/>
+  <path d="M290 362 L210 186 Q230 174 262 182 Q322 202 326 300 Q326 346 290 362 Z" fill="#F7F0E1"/>
+  <path d="M300 132 Q420 152 540 296" stroke="#AEC5A2" stroke-width="10" fill="none" stroke-opacity=".7"/>
+  <!-- fuselage -->
+  <path d="M300 395 Q236 418 236 455 Q238 482 300 492 Q370 540 540 572 Q800 620 1180 616 Q1450 606 1532 562 Q1612 520 1614 442 Q1610 372 1540 340 Q1470 290 1350 222 Q1200 196 900 236 Q600 276 420 336 Q340 362 300 395 Z" fill="#F7F0E1"/>
+  <g clip-path="url(#fus)"><path d="M150 462 Q700 572 1180 556 Q1420 548 1526 506 L1720 760 L150 760 Z" fill="#AEC5A2" stroke-width="0"/><path d="M150 462 Q700 572 1180 556 Q1420 548 1526 506" fill="none" stroke-width="8"/></g>
+  <path d="M300 395 Q236 418 236 455 Q238 482 300 492 Q370 540 540 572 Q800 620 1180 616 Q1450 606 1532 562 Q1612 520 1614 442 Q1610 372 1540 340 Q1470 290 1350 222 Q1200 196 900 236 Q600 276 420 336 Q340 362 300 395 Z" fill="none"/>
+  <!-- nez -->
+  <path d="M1532 352 Q1478 440 1530 570" fill="none"/>
+  <!-- cockpit -->
+  <path d="M1250 380 Q1228 332 1290 306 Q1380 272 1448 258 Q1500 290 1532 338 Q1450 382 1380 402 Q1272 422 1250 380 Z" fill="#3A5C48"/>
+  <path d="M1276 350 Q1290 322 1318 312" stroke="#AEC5A2" stroke-width="10" fill="none" stroke-opacity=".7"/>
+  <!-- hublots -->
+  <circle cx="572" cy="425" r="40" fill="#3A5C48"/>
+  <circle cx="732" cy="415" r="56" fill="#3A5C48"/>
+  <circle cx="905" cy="405" r="64" fill="#3A5C48"/>
+  <circle cx="1108" cy="386" r="72" fill="#3A5C48"/>
+  <!-- stabilisateur -->
+  <path d="M168 596 Q138 574 190 540 L298 472 Q360 450 446 456 Q470 466 446 482 L330 552 Q250 598 168 596 Z" fill="#F7F0E1"/>
+  <!-- aile avant -->
+  <path d="M770 584 Q868 516 962 510 L1200 514 Q1262 524 1246 548 Q1150 642 1000 732 Q820 830 600 852 Q478 862 466 830 Q460 800 520 762 Z" fill="#3A5C48"/>
+  <path d="M524 776 L760 592 Q830 570 852 602 Q862 632 800 682 Q700 762 524 776 Z" fill="#F7F0E1"/>
+  <path d="M1206 552 Q1110 660 930 762" stroke="#AEC5A2" stroke-width="10" fill="none" stroke-opacity=".7"/>
+</g>
+<g stroke="#AEC5A2" stroke-width="9" stroke-linecap="round" fill="none" stroke-opacity=".75">
+  <path d="M552 412 Q558 400 568 396"/><path d="M706 404 Q714 386 730 380"/><path d="M876 392 Q884 372 902 364"/><path d="M1076 372 Q1086 348 1106 340"/>
+</g>
+</svg>

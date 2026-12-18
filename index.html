@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L&#39;Escapade de Pousse</title>
+<meta name="description" content="Site illustré et interactif sur l’impact du tourisme et de l’avion, guidé par la mascotte Pousse.">
+<meta name="theme-color" content="#F5EEDC">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="v2 v3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="boil" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence class="bt" type="fractalNoise" baseFrequency=".032" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="4.2"/></filter><filter id="boilTxt" x="-3%" y="-6%" width="106%" height="112%"><feTurbulence class="bt" type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.8"/></filter><filter id="boilBox" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence class="bt" type="fractalNoise" baseFrequency=".018" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter><filter id="boilU" filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence class="bt" type="fractalNoise" baseFrequency=".032" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="4.2"/></filter>
+<symbol id="pmini" viewBox="0 0 80 112"><path d="M40 32C30 10 10 12 13 27C23 32 33 34 40 32Z" fill="#A8C69F" stroke="#1F3A2D" stroke-width="3"/><path d="M40 32C50 8 71 12 67 27C57 33 47 34 40 32Z" fill="#6E9F6B" stroke="#1F3A2D" stroke-width="3"/><ellipse cx="40" cy="68" rx="24" ry="27" fill="#FBF6EA" stroke="#1F3A2D" stroke-width="3"/><circle cx="33" cy="62" r="3.2" fill="#1F3A2D"/><circle cx="47" cy="62" r="3.2" fill="#1F3A2D"/><path d="M34 73Q40 79 46 73" fill="none" stroke="#1F3A2D" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="house" viewBox="83.6 76.6 442.3 426.2">
+<g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="380" y="96" width="46" height="100" rx="8" fill="#3A5C48"/>
+  <rect x="372" y="84" width="62" height="22" rx="8" fill="#F7F0E1"/>
+  <rect x="140" y="250" width="330" height="236" rx="14" fill="#25392E" transform="translate(8 10)"/>
+  <rect x="140" y="250" width="330" height="236" rx="14" fill="#F7F0E1"/>
+  <path d="M143 266 L305 116 L467 266 Z" fill="#F7F0E1" stroke-width="0"/>
+  <rect x="140" y="452" width="330" height="34" rx="0" fill="#AEC5A2" stroke-width="0"/>
+  <path d="M140 452 H470" fill="none"/>
+  <path d="M140 262 V472 Q140 486 154 486 H456 Q470 486 470 472 V262" fill="none"/>
+  <path d="M96 270 L282 100 Q305 80 328 100 L514 270 Q526 284 510 292 L486 292 L305 128 L124 292 L100 292 Q84 284 96 270 Z" fill="#3A5C48"/>
+  <path d="M276 488 V382 Q276 356 302 356 H318 Q344 356 344 382 V488 Z" fill="#AEC5A2"/>
+  <circle cx="330" cy="424" r="6" fill="#EDCB6E" stroke-width="4"/>
+  <rect x="174" y="318" width="76" height="76" rx="10" fill="#3A5C48"/>
+  <path d="M212 318 V394 M174 356 H250" fill="none" stroke-width="5"/>
+  <rect x="370" y="318" width="76" height="76" rx="10" fill="#3A5C48"/>
+  <path d="M408 318 V394 M370 356 H446" fill="none" stroke-width="5"/>
+  <circle cx="305" cy="240" r="30" fill="#F7F0E1"/>
+  <path d="M296 258 C282 240 288 220 314 212 C324 232 318 252 296 258 Z" fill="#AEC5A2" stroke-width="4"/>
+</g>
+<g stroke="#AEC5A2" stroke-width="5" stroke-linecap="round" fill="none"><path d="M184 334 V350"/><path d="M380 334 V350"/></g>
+<path d="M160 278 V312" stroke="#E3D6B8" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M262 132 L292 106" stroke="#AEC5A2" stroke-width="5" stroke-linecap="round" fill="none"/>
+</symbol>
+<symbol id="car" viewBox="88.9 152.8 424.0 239.8">
+<g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="96" y="338" width="408" height="30" rx="12" fill="#25392E"/>
+  <path d="M110 268 Q110 250 126 246 L190 236 L236 176 Q248 160 272 160 H350 Q374 160 392 178 L452 236 L486 244 Q506 250 506 272 V320 Q506 340 486 340 H118 Q96 340 96 318 V282 Q96 270 110 268 Z" fill="#3A5C48"/>
+  <path d="M236 176 Q248 160 272 160 H350 Q374 160 392 178 L452 236 H190 Z" fill="#F7F0E1"/>
+  <path d="M214 230 L250 186 Q256 178 268 178 H296 V230 Z" fill="#3A5C48" stroke-width="5"/>
+  <path d="M316 178 H346 Q362 178 374 190 L414 230 H316 Z" fill="#3A5C48" stroke-width="5"/>
+  <rect x="96" y="276" width="410" height="12" fill="#AEC5A2" stroke-width="0"/>
+  <path d="M110 268 Q110 250 126 246 L190 236 L236 176 Q248 160 272 160 H350 Q374 160 392 178 L452 236 L486 244 Q506 250 506 272 V320 Q506 340 486 340 H118 Q96 340 96 318 V282 Q96 270 110 268 Z" fill="none"/>
+  <path d="M306 236 V330" fill="none" stroke-width="4"/>
+  <rect x="270" y="252" width="26" height="8" rx="4" fill="#F7F0E1" stroke-width="4"/>
+  <circle cx="492" cy="262" r="8" fill="#EDCB6E" stroke-width="4"/>
+  <circle cx="176" cy="346" r="40" fill="#3A5C48"/>
+  <circle cx="176" cy="346" r="15" fill="#AEC5A2" stroke-width="5"/>
+  <circle cx="420" cy="346" r="40" fill="#3A5C48"/>
+  <circle cx="420" cy="346" r="15" fill="#AEC5A2" stroke-width="5"/>
+</g>
+<g stroke="#AEC5A2" stroke-width="5" stroke-linecap="round" fill="none"><path d="M236 222 L256 196"/><path d="M336 196 H350"/></g>
+<path d="M124 262 Q128 254 140 252" stroke="#AEC5A2" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M262 172 Q270 168 282 168" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+</symbol>
+</defs></svg>
+
+<header class="nav" id="top">
+<a class="brand" href="#top" aria-label="L'Escapade de Pousse, retour en haut"><svg viewBox="0 0 80 112" aria-hidden="true"><use href="#pmini"/></svg><span>L'Escapade <em>de Pousse</em></span></a>
+
+<button class="burger" id="burger" aria-expanded="false" aria-controls="navLinks"><i aria-hidden="true"></i><span id="navNow">Sommaire</span></button>
+<nav aria-label="Sommaire"><ul class="links" id="navLinks">
+<li class="pill" aria-hidden="true"></li><li><a href="#record">Le record</a></li><li><a href="#france">La France</a></li><li><a href="#balance">La balance</a></li><li><a href="#cartes">Les alternatives</a></li><li><a href="#night">Le train de nuit</a></li><li><a href="#valise">La valise</a></li><li><a href="#photos">Les photos</a></li><li><a class="cta" href="#carnet">Mon carnet</a></li>
+</ul></nav>
+</header>
+
+<section class="band" data-say="Salut ! Moi c'est Pousse. Descends, je te suis." data-emo="contente"><div class="wrap hero">
+<div>
+<p class="step">Un carnet de voyage pas comme les autres</p>
+<h1 id="heroT">Des vacances pour la planète ?</h1>
+<p class="lead">Partir loin n'a jamais été aussi simple, ni aussi lourd pour le climat.</p>
+<p style="margin-top:28px"><a class="btn" href="#record">Embarquer avec Pousse</a></p>
+</div>
+<div class="globe" role="img" aria-label="Une planète dessinée, l'avion vert et crème tourne autour">
+<svg class="boil" viewBox="25.0 83.0 549.5 393.5"><g id="gl">
+
+<defs><clipPath id="plFront"><rect x="-400" y="0" width="800" height="200" transform="translate(300 290) rotate(-9)"/></clipPath></defs>
+<g id="ring" transform="translate(300 290) rotate(-9)" fill="none"><ellipse rx="262" ry="62" stroke="#25392E" stroke-width="24"/><ellipse rx="262" ry="62" stroke="#F7F0E1" stroke-width="12"/></g>
+<g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="300" cy="280" r="190" fill="#3A5C48"/>
+<path d="M170 170 Q200 130 258 140 Q300 150 290 196 Q280 236 236 232 Q206 262 174 240 Q140 214 170 170 Z" fill="#AEC5A2"/>
+<path d="M330 120 Q382 112 420 150 Q440 176 410 186 Q380 190 362 172 Q334 160 330 120 Z" fill="#AEC5A2"/>
+<path d="M300 300 Q352 270 404 300 Q450 326 430 380 Q412 430 360 432 Q332 418 340 380 Q300 360 300 300 Z" fill="#AEC5A2"/>
+<path d="M150 330 Q180 316 204 338 Q214 372 186 386 Q156 380 150 330 Z" fill="#AEC5A2"/>
+</g>
+<path d="M380 438 Q440 410 468 350" stroke="#AEC5A2" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g clip-path="url(#plFront)"><g transform="translate(300 290) rotate(-9)" fill="none"><ellipse rx="262" ry="62" stroke="#25392E" stroke-width="24"/><ellipse rx="262" ry="62" stroke="#F7F0E1" stroke-width="12"/></g></g>
+
+</g></svg>
+<div class="orbit" id="orbit"><img src="assets/avion.svg" alt="" id="heroPlane"></div>
+</div>
+</div></section>
+
+<section class="band record" id="record" data-say="Ouh là… ça décolle de partout !" data-emo="surprise"><canvas id="swarm" aria-hidden="true"></canvas><div class="wrap"><div class="rbox">
+<p class="step">Le 25 juillet 2019, jour de tous les records</p>
+<p class="rnum" id="rnum">230 409</p>
+<p class="lead" style="color:var(--ink)">vols dans le monde en une seule journée, juste avant la crise sanitaire. Chaque petit avion qui décolle derrière ce cadre en représente des centaines.</p>
+</div></div></section>
+
+<section class="band" id="chiffres" data-say="Accroche-toi, les chiffres arrivent !" data-emo="deboussolee"><div class="wrap">
+<p class="step">L'explosion du tourisme</p>
+<h2>Quatre chiffres qui font tourner la tête</h2>
+<div class="stack" style="margin-top:48px">
+<article class="card panel" style="--i:0"><div><p class="n" data-count="180" data-pre="+" data-suf=" %">+180 %</p><p class="lead">d'arrivées de touristes internationaux entre 2000 et 2019, l'année la plus intense.</p></div>
+<svg class="boil" viewBox="8.0 -27.8 538.1 305.1" aria-hidden="true"><g id="courbe-montante">
+<path d="M20 270 Q120 266 220 270 T420 268 T540 270" fill="none" stroke="#25392E" stroke-width="5" stroke-linecap="round" stroke-dasharray="40 6 60 5"/>
+<path d="M20 252 L130 197 Q160 182 190 176 L245 160 Q265 150 280 138 L340 88 Q350 80 360 70 L440 -8" fill="none" stroke="#3A5C48" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70 5 90 5 60 5"/>
+<path d="M392 -16 L448 -14 L444 40" fill="none" stroke="#3A5C48" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg></article>
+<article class="card dk" style="--i:1"><div><p class="n" data-count="11" data-suf=" %">11 %</p><p class="lead">des émissions de gaz à effet de serre françaises viennent du tourisme, dans le pays qui accueille le plus de touristes au monde. Dans le tourisme, 53 % des émissions viennent de l'avion.</p></div>
+<svg class="boil" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="92" fill="#F7F0E1" stroke="#D9CBAA" stroke-width="4"/><path id="pie" d="M110 110 L110 20 A90 90 0 0 1 166 40 Z" fill="#AEC5A2" stroke="#25392E" stroke-width="4" stroke-linejoin="round"/></svg></article>
+<article class="card panel" style="--i:2"><div><p class="n">&lt; 1 %</p><p class="lead">de la population mondiale émet plus de 50 % des émissions de l'aviation commerciale. Et 80 % de l'humanité n'a jamais pris l'avion.</p></div>
+<svg viewBox="0 0 300 220" aria-hidden="true" id="crowd"></svg></article>
+<article class="card dk" style="--i:3"><div><p class="n" data-count="1" data-suf=" t">1 t</p><p class="lead">de CO2 pour un aller-retour Paris–New York en avion. Pèse-le toi-même sur la balance un peu plus bas.</p></div>
+<img src="assets/avion.svg" alt="" style="transform:rotate(-8deg)"></article>
+</div>
+</div></section>
+
+<section class="band" id="france" data-say="Clique sur les points de la carte !" data-emo="fiere"><div class="wrap grid2">
+<div><p class="step">Championne du monde</p>
+<h2>La France, championne du monde… mais à quel prix ?</h2>
+<p class="lead">Première destination touristique de la planète.</p>
+<div class="tabs" role="group" aria-label="Type de touristes"><button class="btn" data-who="etr" aria-pressed="true">Touristes étrangers</button><button class="btn" data-who="fr" aria-pressed="false">Touristes français</button></div>
+<p class="bigline" id="whoNum">102 M</p>
+<p class="lead" id="whoTxt" style="margin-top:8px">de visiteurs étrangers en 2025. Ils pèsent 34 % de l'empreinte carbone du tourisme en France.</p>
+</div>
+<div><div class="fr-map" id="frMap">
+<svg viewBox="0 0 520 500" role="img" aria-label="Carte de France dessinée avec des flux de touristes et trois points chauds">
+<g class="boil" transform="translate(-46.9 -65.5) scale(.594)"><g transform="translate(16 18)"><path d="M504.0 148.0C499.2 150.7 506.7 158.3 504.0 163.0C501.3 167.7 492.5 171.2 488.0 176.0C483.5 180.8 479.8 186.5 477.0 192.0C474.2 197.5 472.3 201.2 471.0 209.0C469.7 216.8 471.3 231.2 469.0 239.0C466.7 246.8 465.8 251.0 457.0 256.0C448.2 261.0 424.7 265.3 416.0 269.0C407.3 272.7 408.3 273.7 405.0 278.0C401.7 282.3 403.2 289.2 396.0 295.0C388.8 300.8 370.0 310.0 362.0 313.0C354.0 316.0 351.5 314.0 348.0 313.0C344.5 312.0 342.3 310.8 341.0 307.0C339.7 303.2 339.7 293.2 340.0 290.0C340.3 286.8 342.5 289.7 343.0 288.0C343.5 286.3 346.3 281.8 343.0 280.0C339.7 278.2 328.2 280.3 323.0 277.0C317.8 273.7 317.0 262.8 312.0 260.0C307.0 257.2 296.2 258.2 293.0 260.0C289.8 261.8 294.8 267.3 293.0 271.0C291.2 274.7 285.7 280.2 282.0 282.0C278.3 283.8 272.8 279.2 271.0 282.0C269.2 284.8 270.3 294.0 271.0 299.0C271.7 304.0 271.5 309.8 275.0 312.0C278.5 314.2 288.5 310.7 292.0 312.0C295.5 313.3 295.0 314.3 296.0 320.0C297.0 325.7 298.8 339.7 298.0 346.0C297.2 352.3 293.2 355.3 291.0 358.0C288.8 360.7 289.7 361.3 285.0 362.0C280.3 362.7 271.3 363.0 263.0 362.0C254.7 361.0 246.5 357.0 235.0 356.0C223.5 355.0 209.2 354.0 194.0 356.0C178.8 358.0 153.5 364.7 144.0 368.0C134.5 371.3 140.0 374.7 137.0 376.0C134.0 377.3 127.8 372.0 126.0 376.0C124.2 380.0 121.3 393.3 126.0 400.0C130.7 406.7 145.7 410.3 154.0 416.0C162.3 421.7 169.7 430.2 176.0 434.0C182.3 437.8 185.7 438.0 192.0 439.0C198.3 440.0 204.8 431.5 214.0 440.0C223.2 448.5 233.7 476.0 247.0 490.0C260.3 504.0 285.0 514.5 294.0 524.0C303.0 533.5 298.5 543.2 301.0 547.0C303.5 550.8 307.3 547.7 309.0 547.0C310.7 546.3 308.3 543.7 311.0 543.0C313.7 542.3 321.5 541.3 325.0 543.0C328.5 544.7 330.8 548.5 332.0 553.0C333.2 557.5 334.5 563.3 332.0 570.0C329.5 576.7 318.0 579.2 317.0 593.0C316.0 606.8 325.0 634.7 326.0 653.0C327.0 671.3 326.5 685.7 323.0 703.0C319.5 720.3 310.7 747.7 305.0 757.0C299.3 766.3 291.7 755.8 289.0 759.0C286.3 762.2 286.8 772.3 289.0 776.0C291.2 779.7 298.5 778.5 302.0 781.0C305.5 783.5 306.7 788.2 310.0 791.0C313.3 793.8 309.7 793.3 322.0 798.0C334.3 802.7 365.5 814.2 384.0 819.0C402.5 823.8 419.2 825.7 433.0 827.0C446.8 828.3 451.2 822.5 467.0 827.0C482.8 831.5 513.7 849.3 528.0 854.0C542.3 858.7 547.8 855.7 553.0 855.0C558.2 854.3 558.3 856.7 559.0 850.0C559.7 843.3 556.3 823.2 557.0 815.0C557.7 806.8 558.0 807.8 563.0 801.0C568.0 794.2 579.5 780.8 587.0 774.0C594.5 767.2 601.8 762.3 608.0 760.0C614.2 757.7 620.2 759.2 624.0 760.0C627.8 760.8 627.2 764.0 631.0 765.0C634.8 766.0 641.8 762.5 647.0 766.0C652.2 769.5 652.7 782.8 662.0 786.0C671.3 789.2 691.3 783.0 703.0 785.0C714.7 787.0 725.2 795.8 732.0 798.0C738.8 800.2 740.2 799.3 744.0 798.0C747.8 796.7 750.3 795.0 755.0 790.0C759.7 785.0 764.5 772.7 772.0 768.0C779.5 763.3 793.3 764.7 800.0 762.0C806.7 759.3 809.7 757.0 812.0 752.0C814.3 747.0 815.0 737.0 814.0 732.0C813.0 727.0 809.3 724.3 806.0 722.0C802.7 719.7 796.7 722.5 794.0 718.0C791.3 713.5 792.0 700.2 790.0 695.0C788.0 689.8 786.3 689.2 782.0 687.0C777.7 684.8 767.7 683.8 764.0 682.0C760.3 680.2 761.0 680.8 760.0 676.0C759.0 671.2 755.7 660.2 758.0 653.0C760.3 645.8 770.8 640.0 774.0 633.0C777.2 626.0 777.3 617.0 777.0 611.0C776.7 605.0 774.5 601.5 772.0 597.0C769.5 592.5 763.7 590.5 762.0 584.0C760.3 577.5 763.3 563.3 762.0 558.0C760.7 552.7 757.3 553.3 754.0 552.0C750.7 550.7 744.0 556.2 742.0 550.0C740.0 543.8 738.3 525.3 742.0 515.0C745.7 504.7 759.3 496.5 764.0 488.0C768.7 479.5 768.0 469.2 770.0 464.0C772.0 458.8 770.5 458.0 776.0 457.0C781.5 456.0 797.8 458.3 803.0 458.0C808.2 457.7 806.3 463.7 807.0 455.0C807.7 446.3 805.7 418.7 807.0 406.0C808.3 393.3 811.5 387.5 815.0 379.0C818.5 370.5 825.7 361.0 828.0 355.0C830.3 349.0 829.8 346.7 829.0 343.0C828.2 339.3 826.3 335.8 823.0 333.0C819.7 330.2 811.3 329.0 809.0 326.0C806.7 323.0 811.2 317.0 809.0 315.0C806.8 313.0 801.0 317.3 796.0 314.0C791.0 310.7 791.3 300.8 779.0 295.0C766.7 289.2 733.7 284.2 722.0 279.0C710.3 273.8 713.7 267.2 709.0 264.0C704.3 260.8 700.0 262.7 694.0 260.0C688.0 257.3 678.3 252.7 673.0 248.0C667.7 243.3 667.5 235.5 662.0 232.0C656.5 228.5 646.5 230.5 640.0 227.0C633.5 223.5 625.8 214.3 623.0 211.0C620.2 207.7 627.2 209.2 623.0 207.0C618.8 204.8 606.7 204.2 598.0 198.0C589.3 191.8 578.5 175.8 571.0 170.0C563.5 164.2 559.3 166.8 553.0 163.0C546.7 159.2 541.2 149.5 533.0 147.0C524.8 144.5 508.8 145.3 504.0 148.0Z" fill="#3A5C48" stroke="#25392E" stroke-width="10" stroke-linejoin="round"/><path d="M880 740 Q900 730 906 760 Q912 800 896 830 Q880 850 868 826 Q858 790 868 760 Q870 744 880 740 Z" fill="#3A5C48" stroke="#25392E" stroke-width="10"/></g><path d="M504.0 148.0C499.2 150.7 506.7 158.3 504.0 163.0C501.3 167.7 492.5 171.2 488.0 176.0C483.5 180.8 479.8 186.5 477.0 192.0C474.2 197.5 472.3 201.2 471.0 209.0C469.7 216.8 471.3 231.2 469.0 239.0C466.7 246.8 465.8 251.0 457.0 256.0C448.2 261.0 424.7 265.3 416.0 269.0C407.3 272.7 408.3 273.7 405.0 278.0C401.7 282.3 403.2 289.2 396.0 295.0C388.8 300.8 370.0 310.0 362.0 313.0C354.0 316.0 351.5 314.0 348.0 313.0C344.5 312.0 342.3 310.8 341.0 307.0C339.7 303.2 339.7 293.2 340.0 290.0C340.3 286.8 342.5 289.7 343.0 288.0C343.5 286.3 346.3 281.8 343.0 280.0C339.7 278.2 328.2 280.3 323.0 277.0C317.8 273.7 317.0 262.8 312.0 260.0C307.0 257.2 296.2 258.2 293.0 260.0C289.8 261.8 294.8 267.3 293.0 271.0C291.2 274.7 285.7 280.2 282.0 282.0C278.3 283.8 272.8 279.2 271.0 282.0C269.2 284.8 270.3 294.0 271.0 299.0C271.7 304.0 271.5 309.8 275.0 312.0C278.5 314.2 288.5 310.7 292.0 312.0C295.5 313.3 295.0 314.3 296.0 320.0C297.0 325.7 298.8 339.7 298.0 346.0C297.2 352.3 293.2 355.3 291.0 358.0C288.8 360.7 289.7 361.3 285.0 362.0C280.3 362.7 271.3 363.0 263.0 362.0C254.7 361.0 246.5 357.0 235.0 356.0C223.5 355.0 209.2 354.0 194.0 356.0C178.8 358.0 153.5 364.7 144.0 368.0C134.5 371.3 140.0 374.7 137.0 376.0C134.0 377.3 127.8 372.0 126.0 376.0C124.2 380.0 121.3 393.3 126.0 400.0C130.7 406.7 145.7 410.3 154.0 416.0C162.3 421.7 169.7 430.2 176.0 434.0C182.3 437.8 185.7 438.0 192.0 439.0C198.3 440.0 204.8 431.5 214.0 440.0C223.2 448.5 233.7 476.0 247.0 490.0C260.3 504.0 285.0 514.5 294.0 524.0C303.0 533.5 298.5 543.2 301.0 547.0C303.5 550.8 307.3 547.7 309.0 547.0C310.7 546.3 308.3 543.7 311.0 543.0C313.7 542.3 321.5 541.3 325.0 543.0C328.5 544.7 330.8 548.5 332.0 553.0C333.2 557.5 334.5 563.3 332.0 570.0C329.5 576.7 318.0 579.2 317.0 593.0C316.0 606.8 325.0 634.7 326.0 653.0C327.0 671.3 326.5 685.7 323.0 703.0C319.5 720.3 310.7 747.7 305.0 757.0C299.3 766.3 291.7 755.8 289.0 759.0C286.3 762.2 286.8 772.3 289.0 776.0C291.2 779.7 298.5 778.5 302.0 781.0C305.5 783.5 306.7 788.2 310.0 791.0C313.3 793.8 309.7 793.3 322.0 798.0C334.3 802.7 365.5 814.2 384.0 819.0C402.5 823.8 419.2 825.7 433.0 827.0C446.8 828.3 451.2 822.5 467.0 827.0C482.8 831.5 513.7 849.3 528.0 854.0C542.3 858.7 547.8 855.7 553.0 855.0C558.2 854.3 558.3 856.7 559.0 850.0C559.7 843.3 556.3 823.2 557.0 815.0C557.7 806.8 558.0 807.8 563.0 801.0C568.0 794.2 579.5 780.8 587.0 774.0C594.5 767.2 601.8 762.3 608.0 760.0C614.2 757.7 620.2 759.2 624.0 760.0C627.8 760.8 627.2 764.0 631.0 765.0C634.8 766.0 641.8 762.5 647.0 766.0C652.2 769.5 652.7 782.8 662.0 786.0C671.3 789.2 691.3 783.0 703.0 785.0C714.7 787.0 725.2 795.8 732.0 798.0C738.8 800.2 740.2 799.3 744.0 798.0C747.8 796.7 750.3 795.0 755.0 790.0C759.7 785.0 764.5 772.7 772.0 768.0C779.5 763.3 793.3 764.7 800.0 762.0C806.7 759.3 809.7 757.0 812.0 752.0C814.3 747.0 815.0 737.0 814.0 732.0C813.0 727.0 809.3 724.3 806.0 722.0C802.7 719.7 796.7 722.5 794.0 718.0C791.3 713.5 792.0 700.2 790.0 695.0C788.0 689.8 786.3 689.2 782.0 687.0C777.7 684.8 767.7 683.8 764.0 682.0C760.3 680.2 761.0 680.8 760.0 676.0C759.0 671.2 755.7 660.2 758.0 653.0C760.3 645.8 770.8 640.0 774.0 633.0C777.2 626.0 777.3 617.0 777.0 611.0C776.7 605.0 774.5 601.5 772.0 597.0C769.5 592.5 763.7 590.5 762.0 584.0C760.3 577.5 763.3 563.3 762.0 558.0C760.7 552.7 757.3 553.3 754.0 552.0C750.7 550.7 744.0 556.2 742.0 550.0C740.0 543.8 738.3 525.3 742.0 515.0C745.7 504.7 759.3 496.5 764.0 488.0C768.7 479.5 768.0 469.2 770.0 464.0C772.0 458.8 770.5 458.0 776.0 457.0C781.5 456.0 797.8 458.3 803.0 458.0C808.2 457.7 806.3 463.7 807.0 455.0C807.7 446.3 805.7 418.7 807.0 406.0C808.3 393.3 811.5 387.5 815.0 379.0C818.5 370.5 825.7 361.0 828.0 355.0C830.3 349.0 829.8 346.7 829.0 343.0C828.2 339.3 826.3 335.8 823.0 333.0C819.7 330.2 811.3 329.0 809.0 326.0C806.7 323.0 811.2 317.0 809.0 315.0C806.8 313.0 801.0 317.3 796.0 314.0C791.0 310.7 791.3 300.8 779.0 295.0C766.7 289.2 733.7 284.2 722.0 279.0C710.3 273.8 713.7 267.2 709.0 264.0C704.3 260.8 700.0 262.7 694.0 260.0C688.0 257.3 678.3 252.7 673.0 248.0C667.7 243.3 667.5 235.5 662.0 232.0C656.5 228.5 646.5 230.5 640.0 227.0C633.5 223.5 625.8 214.3 623.0 211.0C620.2 207.7 627.2 209.2 623.0 207.0C618.8 204.8 606.7 204.2 598.0 198.0C589.3 191.8 578.5 175.8 571.0 170.0C563.5 164.2 559.3 166.8 553.0 163.0C546.7 159.2 541.2 149.5 533.0 147.0C524.8 144.5 508.8 145.3 504.0 148.0Z" fill="#AEC5A2" stroke="#25392E" stroke-width="10" stroke-linejoin="round"/><path d="M880 740 Q900 730 906 760 Q912 800 896 830 Q880 850 868 826 Q858 790 868 760 Q870 744 880 740 Z" fill="#AEC5A2" stroke="#25392E" stroke-width="10" stroke-linejoin="round"/></g>
+<g id="flows" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10"></g>
+<g class="hot" tabindex="0" role="button" aria-label="Méditerranée : en savoir plus" data-t="Littoral méditerranéen|En été, certaines communes touristiques consomment jusqu'à 211 % d'eau en plus sur l'année."><circle class="ping" cx="372" cy="390" r="16" fill="none" stroke="#EDCB6E" stroke-width="4"/><circle class="c" cx="372" cy="390" r="13" fill="#EDCB6E" stroke="#25392E" stroke-width="3.4"/><path class="plus" d="M366.5 390H377.5M372 384.5V395.5" stroke="#25392E" stroke-width="3" stroke-linecap="round"/><path class="ok" d="M366.5 390l3.8 4 7-8" fill="none" stroke="#25392E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g class="lbl"><rect x="227" y="377" width="125" height="26" rx="13" fill="#F7F0E1" stroke="#25392E" stroke-width="2.5"/><text x="289" y="395" text-anchor="middle" font-family="Shantell Sans, cursive" font-weight="700" font-size="14" fill="#25392E">Méditerranée</text></g></g>
+<g class="hot" tabindex="0" role="button" aria-label="Atlantique : en savoir plus" data-t="Côte atlantique|Afflux estival : réseaux d'eau et collecte des déchets doivent absorber des pics de population."><circle class="ping" cx="156" cy="330" r="16" fill="none" stroke="#EDCB6E" stroke-width="4"/><circle class="c" cx="156" cy="330" r="13" fill="#EDCB6E" stroke="#25392E" stroke-width="3.4"/><path class="plus" d="M150.5 330H161.5M156 324.5V335.5" stroke="#25392E" stroke-width="3" stroke-linecap="round"/><path class="ok" d="M150.5 330l3.8 4 7-8" fill="none" stroke="#25392E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g class="lbl"><rect x="176" y="317" width="108" height="26" rx="13" fill="#F7F0E1" stroke="#25392E" stroke-width="2.5"/><text x="230" y="335" text-anchor="middle" font-family="Shantell Sans, cursive" font-weight="700" font-size="14" fill="#25392E">Atlantique</text></g></g>
+<g class="hot" tabindex="0" role="button" aria-label="Montagne : en savoir plus" data-t="Montagne|Hiver comme été, la fréquentation se concentre sur quelques semaines et quelques sites."><circle class="ping" cx="396" cy="290" r="16" fill="none" stroke="#EDCB6E" stroke-width="4"/><circle class="c" cx="396" cy="290" r="13" fill="#EDCB6E" stroke="#25392E" stroke-width="3.4"/><path class="plus" d="M390.5 290H401.5M396 284.5V295.5" stroke="#25392E" stroke-width="3" stroke-linecap="round"/><path class="ok" d="M390.5 290l3.8 4 7-8" fill="none" stroke="#25392E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g class="lbl"><rect x="285" y="277" width="91" height="26" rx="13" fill="#F7F0E1" stroke="#25392E" stroke-width="2.5"/><text x="331" y="295" text-anchor="middle" font-family="Shantell Sans, cursive" font-weight="700" font-size="14" fill="#25392E">Montagne</text></g></g>
+<g class="hot" tabindex="0" role="button" aria-label="Paris : en savoir plus" data-t="Paris|Principale porte d'entrée des visiteurs étrangers, souvent arrivés en avion."><circle class="ping" cx="262" cy="140" r="16" fill="none" stroke="#EDCB6E" stroke-width="4"/><circle class="c" cx="262" cy="140" r="13" fill="#EDCB6E" stroke="#25392E" stroke-width="3.4"/><path class="plus" d="M256.5 140H267.5M262 134.5V145.5" stroke="#25392E" stroke-width="3" stroke-linecap="round"/><path class="ok" d="M256.5 140l3.8 4 7-8" fill="none" stroke="#25392E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g class="lbl"><rect x="282" y="127" width="65" height="26" rx="13" fill="#F7F0E1" stroke="#25392E" stroke-width="2.5"/><text x="314" y="145" text-anchor="middle" font-family="Shantell Sans, cursive" font-weight="700" font-size="14" fill="#25392E">Paris</text></g></g>
+</svg>
+<div class="tip" id="tip" role="status"></div></div>
+</div>
+</div></section>
+
+<section class="split" id="paradoxe" data-say="Glisse la poignée, tu vas voir le revers." data-emo="triste">
+<div class="side a">
+<div>
+<p class="step" style="color:var(--ink)">Le paradoxe</p>
+<h2>Oui, le voyage s'est démocratisé…</h2>
+<div class="ticket"><svg class="tk-bg" viewBox="30 40 545 225" aria-hidden="true" preserveAspectRatio="none">
+<path d="M72 62 H548 A22 22 0 0 1 570 84 V128.0 A34 34 0 0 0 570 196.0 V240 A22 22 0 0 1 548 262 H72 A22 22 0 0 1 50 240 V196.0 A34 34 0 0 0 50 128.0 V84 A22 22 0 0 1 72 62 Z" fill="#25392E"/>
+<clipPath id="tkClip"><path d="M62 50 H538 A22 22 0 0 1 560 72 V116.0 A34 34 0 0 0 560 184.0 V228 A22 22 0 0 1 538 250 H62 A22 22 0 0 1 40 228 V184.0 A34 34 0 0 0 40 116.0 V72 A22 22 0 0 1 62 50 Z"/></clipPath>
+<path d="M62 50 H538 A22 22 0 0 1 560 72 V116.0 A34 34 0 0 0 560 184.0 V228 A22 22 0 0 1 538 250 H62 A22 22 0 0 1 40 228 V184.0 A34 34 0 0 0 40 116.0 V72 A22 22 0 0 1 62 50 Z" fill="#F7F0E1"/>
+<g clip-path="url(#tkClip)">
+  <rect x="30" y="40" width="112" height="230" fill="#E3D6B8"/>
+  <rect x="458" y="40" width="112" height="230" fill="#E3D6B8"/>
+  <path d="M60 82 H124 M60 218 H124 M476 82 H540 M476 218 H540" stroke="#3A5C48" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+</g>
+<path d="M142 66 V234 M458 66 V234" stroke="#25392E" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round"/>
+<path d="M62 50 H538 A22 22 0 0 1 560 72 V116.0 A34 34 0 0 0 560 184.0 V228 A22 22 0 0 1 538 250 H62 A22 22 0 0 1 40 228 V184.0 A34 34 0 0 0 40 116.0 V72 A22 22 0 0 1 62 50 Z" fill="none" stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 72 Q62 76 58 90" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+</svg><div class="tk-in"><span id="price">− 350 €</span><small>billet éco, vol de 4 h par rapport à 2000</small></div></div>
+<p class="lead" style="color:var(--ink)">Prendre l'avion n'a jamais coûté aussi peu.</p>
+</div>
+<div style="align-items:center;text-align:center"><img src="assets/avion.svg" alt="" style="width:min(320px,80%);transform:rotate(-8deg)">
+<p class="big">9 %</p><p class="lead" style="color:var(--ink);margin-top:0">des Français prennent l'avion <strong>plusieurs fois par an</strong>.</p><div class="dots100" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="src" style="color:var(--ink);margin-top:4px">1 rond = 1 % des Français</p></div>
+</div>
+<div class="side b">
+<div>
+<p class="big">46 %</p><p class="lead" style="color:var(--ink);margin-top:0">des Français ne sont <strong>pas partis du tout</strong> en vacances en 2022.</p><div class="dots100" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="lead" style="color:var(--ink)"><strong>33 %</strong> ne prennent jamais l'avion, surtout faute de moyens.</p></div>
+<div>
+<p class="step" style="color:var(--ink)">… mais pas pour tout le monde</p>
+<h2>Les vacances restent un luxe</h2>
+<div class="cmp"><p>Plus modestes : 63 % ne sont pas partis</p><div class="bar"><i style="width:63%"></i></div><p>Plus hauts revenus : 28 % ne sont pas partis</p><div class="bar"><i style="width:28%"></i></div></div>
+</div>
+</div>
+<div class="handle" aria-hidden="true"><span>↔</span></div>
+<input type="range" min="2" max="98" value="50" id="slide" aria-label="Comparer les deux faces du paradoxe : à gauche ceux qui voyagent, à droite ceux qui ne partent pas">
+</section>
+
+<section class="band test" data-say="1 km en avion… à ton avis ?" data-emo="curieuse"><div class="wrap">
+<p class="step">Le grand test</p>
+<h2>En émissions de CO2e, 1 km en avion, c'est combien en train ?</h2>
+<div class="eq">
+<div class="tile panel"><img src="assets/avion.svg" alt="" style="width:110px;margin-bottom:6px">1 km<small>en avion</small></div>
+<span class="hand" style="font-size:80px;font-weight:800">=</span>
+<button class="tile panel ans" id="ans" aria-label="Révéler la réponse" style="cursor:pointer;font-family:'Shantell Sans',cursive;font-weight:800;color:var(--cream)"><span class="q" id="qm">?</span><span class="r" id="rv">73 km<small>en train</small></span></button>
+</div>
+<button class="btn" id="reveal">Clique pour découvrir</button>
+<div class="rails" aria-hidden="true"><div class="tr"></div><div class="ties" id="ties"></div>
+<svg id="train1" viewBox="45 40 2660 296" aria-hidden="true"><g transform="translate(0 0)" stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="86" y="262" width="580" height="30" rx="8" fill="#25392E"/><path d="M86 52 H664 A26 26 0 0 1 690 78 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 V78 A26 26 0 0 1 86 52 Z" fill="#F7F0E1"/><path d="M60 210 H690 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 Z" fill="#3A5C48"/><path d="M60 192 H690 V210 H60 Z" fill="#AEC5A2"/><rect x="92" y="84" width="566" height="84" rx="20" fill="#3A5C48"/><path d="M186.3 86 V166"/><path d="M280.6 86 V166"/><path d="M374.9 86 V166"/><path d="M469.2 86 V166"/><path d="M563.5 86 V166"/><path d="M110.0 100 H130.0" stroke="#F7F0E1" stroke-width="5"/><path d="M204.3 100 H224.3" stroke="#F7F0E1" stroke-width="5"/><path d="M298.6 100 H318.6" stroke="#F7F0E1" stroke-width="5"/><path d="M392.9 100 H412.9" stroke="#F7F0E1" stroke-width="5"/><path d="M487.2 100 H507.2" stroke="#F7F0E1" stroke-width="5"/><path d="M581.5 100 H601.5" stroke="#F7F0E1" stroke-width="5"/><g fill="#3A5C48"><circle cx="150" cy="292" r="30"/><circle cx="234" cy="292" r="30"/><circle cx="510" cy="292" r="30"/><circle cx="594" cy="292" r="30"/></g><g fill="#AEC5A2" stroke-width="4"><circle cx="150" cy="292" r="11"/><circle cx="234" cy="292" r="11"/><circle cx="510" cy="292" r="11"/><circle cx="594" cy="292" r="11"/></g></g><g transform="translate(660 0)" stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="86" y="262" width="580" height="30" rx="8" fill="#25392E"/><path d="M86 52 H664 A26 26 0 0 1 690 78 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 V78 A26 26 0 0 1 86 52 Z" fill="#F7F0E1"/><path d="M60 210 H690 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 Z" fill="#3A5C48"/><path d="M60 192 H690 V210 H60 Z" fill="#AEC5A2"/><rect x="92" y="84" width="566" height="84" rx="20" fill="#3A5C48"/><path d="M186.3 86 V166"/><path d="M280.6 86 V166"/><path d="M374.9 86 V166"/><path d="M469.2 86 V166"/><path d="M563.5 86 V166"/><path d="M110.0 100 H130.0" stroke="#F7F0E1" stroke-width="5"/><path d="M204.3 100 H224.3" stroke="#F7F0E1" stroke-width="5"/><path d="M298.6 100 H318.6" stroke="#F7F0E1" stroke-width="5"/><path d="M392.9 100 H412.9" stroke="#F7F0E1" stroke-width="5"/><path d="M487.2 100 H507.2" stroke="#F7F0E1" stroke-width="5"/><path d="M581.5 100 H601.5" stroke="#F7F0E1" stroke-width="5"/><g fill="#3A5C48"><circle cx="150" cy="292" r="30"/><circle cx="234" cy="292" r="30"/><circle cx="510" cy="292" r="30"/><circle cx="594" cy="292" r="30"/></g><g fill="#AEC5A2" stroke-width="4"><circle cx="150" cy="292" r="11"/><circle cx="234" cy="292" r="11"/><circle cx="510" cy="292" r="11"/><circle cx="594" cy="292" r="11"/></g></g><g transform="translate(1320 0)" stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="86" y="262" width="580" height="30" rx="8" fill="#25392E"/><path d="M86 52 H664 A26 26 0 0 1 690 78 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 V78 A26 26 0 0 1 86 52 Z" fill="#F7F0E1"/><path d="M60 210 H690 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 Z" fill="#3A5C48"/><path d="M60 192 H690 V210 H60 Z" fill="#AEC5A2"/><rect x="92" y="84" width="566" height="84" rx="20" fill="#3A5C48"/><path d="M186.3 86 V166"/><path d="M280.6 86 V166"/><path d="M374.9 86 V166"/><path d="M469.2 86 V166"/><path d="M563.5 86 V166"/><path d="M110.0 100 H130.0" stroke="#F7F0E1" stroke-width="5"/><path d="M204.3 100 H224.3" stroke="#F7F0E1" stroke-width="5"/><path d="M298.6 100 H318.6" stroke="#F7F0E1" stroke-width="5"/><path d="M392.9 100 H412.9" stroke="#F7F0E1" stroke-width="5"/><path d="M487.2 100 H507.2" stroke="#F7F0E1" stroke-width="5"/><path d="M581.5 100 H601.5" stroke="#F7F0E1" stroke-width="5"/><g fill="#3A5C48"><circle cx="150" cy="292" r="30"/><circle cx="234" cy="292" r="30"/><circle cx="510" cy="292" r="30"/><circle cx="594" cy="292" r="30"/></g><g fill="#AEC5A2" stroke-width="4"><circle cx="150" cy="292" r="11"/><circle cx="234" cy="292" r="11"/><circle cx="510" cy="292" r="11"/><circle cx="594" cy="292" r="11"/></g></g><rect x="688" y="230" width="34" height="18" fill="#25392E" stroke="#25392E" stroke-width="4"/><rect x="1348" y="230" width="34" height="18" fill="#25392E" stroke="#25392E" stroke-width="4"/><rect x="2008" y="230" width="34" height="18" fill="#25392E" stroke="#25392E" stroke-width="4"/><g transform="translate(1980 0)">
+  <g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- châssis -->
+    <rect x="86" y="262" width="580" height="30" rx="8" fill="#25392E"/>
+    <!-- caisse -->
+    <path d="M86 52 H560 C612 52 648 84 690 170 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 V78 A26 26 0 0 1 86 52 Z" fill="#F7F0E1"/>
+    <!-- bas de caisse foncé, comme les ailes de l'avion -->
+    <path d="M60 210 H690 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 Z" fill="#3A5C48"/>
+    <!-- liseré sauge, comme le dessous de l'avion -->
+    <path d="M60 192 H690 V210 H60 Z" fill="#AEC5A2"/>
+    <!-- bandeau de fenêtres -->
+    <rect x="92" y="84" width="318" height="78" rx="20" fill="#3A5C48"/>
+    <path d="M168 84 V162 M244 84 V162 M320 84 V162" fill="none"/>
+    <path d="M110 100 l22 -0 M186 100 h22 M262 100 h22 M338 100 h22" stroke="#AEC5A2" stroke-width="5" fill="none"/>
+    <!-- porte -->
+    <rect x="440" y="78" width="92" height="190" rx="12" fill="#AEC5A2"/>
+    <rect x="460" y="98" width="52" height="40" rx="10" fill="#F7F0E1"/>
+    <path d="M486 160 V240" fill="none" stroke-width="4"/>
+    <!-- pare-brise -->
+    <path d="M568 84 H588 C616 84 640 112 660 162 H568 A10 10 0 0 1 558 152 V94 A10 10 0 0 1 568 84 Z" fill="#3A5C48"/>
+    <path d="M584 100 C604 104 620 120 630 140" stroke="#AEC5A2" stroke-width="5" fill="none"/>
+    <!-- feuille emblème -->
+    <path d="M598 258 C590 240 600 222 626 220 C628 244 618 258 598 258 Z" fill="#AEC5A2" stroke-width="4"/>
+    <path d="M602 254 C608 242 616 232 622 224" fill="none" stroke-width="3"/>
+    <!-- phare -->
+    <circle cx="672" cy="190" r="9" fill="#EDCB6E" stroke-width="4"/>
+    <!-- roues -->
+    <g fill="#3A5C48">
+      <circle cx="150" cy="292" r="30"/><circle cx="234" cy="292" r="30"/>
+      <circle cx="510" cy="292" r="30"/><circle cx="594" cy="292" r="30"/>
+    </g>
+    <g fill="#AEC5A2" stroke-width="4">
+      <circle cx="150" cy="292" r="11"/><circle cx="234" cy="292" r="11"/>
+      <circle cx="510" cy="292" r="11"/><circle cx="594" cy="292" r="11"/>
+    </g>
+  </g>
+</g></svg></div>
+<p class="kbd">Chaque traverse allumée = 1 km de train.</p>
+</div></section>
+
+<section class="band dk" id="balance" style="border-block:3px solid var(--ink)" data-say="Pesons ton voyage…" data-emo="inquiete"><div class="wrap grid2 bal">
+<div><p class="step">La balance du CO2</p>
+<h2>Combien pèse ton aller-retour ?</h2>
+<div class="ctl">
+<div class="eqv dests" role="group" aria-label="Destination au départ de Paris"><button class="btn" data-d="1" aria-pressed="true">New York</button><button class="btn" data-d="2" aria-pressed="false">Tokyo</button></div>
+<div class="wt" aria-live="polite"><p class="wbig" id="destT">1 t</p><p class="wsub">de CO2 · <span id="destKm">11 680</span> km aller-retour</p></div>
+<div class="eqv" role="group" aria-label="Comparer avec"><button class="btn" data-eq="mars" aria-pressed="true">Paris–Marseille</button><button class="btn" data-eq="heat" aria-pressed="false">Chauffage</button><button class="btn" data-eq="car" aria-pressed="false">Voiture</button></div>
+<p class="out" id="eqOut" aria-live="polite">= 13 allers-retours Paris–Marseille en avion</p>
+</div></div>
+<svg viewBox="-40 0 540 330" role="img" aria-label="Balance qui compare l'avion et l'équivalence choisie">
+<rect x="221" y="60" width="18" height="230" rx="8" fill="#F7F0E1" stroke="#25392E" stroke-width="3.4"/><rect x="221" y="256" width="18" height="34" rx="0" fill="#AEC5A2" stroke="#25392E" stroke-width="3.4"/><path d="M194 290 Q194 276 208 276 H252 Q266 276 266 290 Z" fill="#F7F0E1" stroke="#25392E" stroke-width="3.4" stroke-linejoin="round"/><rect x="145.0" y="290" width="170" height="20" rx="8" fill="#3A5C48" stroke="#25392E" stroke-width="3.4"/><path d="M157.0 300 H303.0" stroke="#AEC5A2" stroke-width="2.5" stroke-linecap="round"/>
+<g id="beam" style="transform-origin:230px 60px"><rect x="40" y="51" width="380" height="18" rx="9" fill="#3A5C48" stroke="#25392E" stroke-width="3.4"/><path d="M62 57 H140" stroke="#AEC5A2" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="60" r="6" fill="#F7F0E1" stroke="#25392E" stroke-width="2.72"/><circle cx="410" cy="60" r="6" fill="#F7F0E1" stroke="#25392E" stroke-width="2.72"/>
+<g id="panL" style="transform-origin:50px 60px"><path d="M50 60L10 134M50 60L90 134" stroke="#F7F0E1" stroke-width="2.5" stroke-linecap="round"/><path d="M6 140 H94 Q92 166 50 166 Q8 166 6 140 Z" fill="#3A5C48" stroke="#25392E" stroke-width="3.4" stroke-linejoin="round"/><rect x="2" y="132" width="96" height="12" rx="6" fill="#F7F0E1" stroke="#25392E" stroke-width="3.4"/><path d="M24 152 Q38 160 54 160" stroke="#AEC5A2" stroke-width="2.5" fill="none" stroke-linecap="round"/><image href="assets/avion.svg" x="6" y="92" width="88" height="44" id="bigPlane"/><text x="50" y="192" text-anchor="middle" font-family="Shantell Sans, cursive" font-size="20" fill="#F5EEDC" id="lblL">Paris–New York</text></g>
+<g id="panR" style="transform-origin:410px 60px"><path d="M410 60L370 134M410 60L450 134" stroke="#F7F0E1" stroke-width="2.5" stroke-linecap="round"/><path d="M366 140 H454 Q452 166 410 166 Q368 166 366 140 Z" fill="#3A5C48" stroke="#25392E" stroke-width="3.4" stroke-linejoin="round"/><rect x="362" y="132" width="96" height="12" rx="6" fill="#F7F0E1" stroke="#25392E" stroke-width="3.4"/><path d="M384 152 Q398 160 414 160" stroke="#AEC5A2" stroke-width="2.5" fill="none" stroke-linecap="round"/><g id="tokens"></g><text x="410" y="192" text-anchor="middle" font-family="Shantell Sans, cursive" font-size="20" fill="#F5EEDC" id="lblR">× 13</text></g>
+</g><path d="M230 26 L238 42 H222 Z" fill="#F7F0E1" stroke="#25392E" stroke-width="3.4" stroke-linejoin="round"/><circle cx="230" cy="60" r="15" fill="#3A5C48" stroke="#25392E" stroke-width="3.4"/><circle cx="230" cy="60" r="6.5" fill="#EDCB6E" stroke="#25392E" stroke-width="2.38"/></svg>
+</div></section>
+
+<section class="band" id="kerosene" data-say="1944… le kérosène s'en tire bien !" data-emo="choquee"><div class="wrap grid2">
+<div><p class="step">L'anomalie de 1944</p>
+<h2>Le seul carburant qui ne paie presque rien</h2>
+<p class="lead">Depuis la convention de Chicago de 1944, le kérosène des avions échappe aux taxes, même à la TVA. Et si on le taxait comme l'essence de ta voiture ?</p>
+<div class="sim">
+<label for="kDest">Mon aller-retour depuis Paris</label>
+<select id="kDest"><option value="660">Marseille (≈ 660 km)</option><option value="830">Barcelone (≈ 830 km)</option><option value="5840" selected>New York (≈ 5 840 km)</option><option value="9710">Tokyo (≈ 9 710 km)</option></select>
+<label for="kCons">Kérosène par passager <span id="kConsV">3,5 L / 100 km</span></label><input type="range" id="kCons" min="2" max="5" step=".1" value="3.5">
+<label for="kTax">Taxe comme l'essence <span id="kTaxV">0,68 € / L</span></label><input type="range" id="kTax" min=".4" max=".9" step=".01" value=".68">
+</div></div>
+<div class="pump">
+<svg viewBox="145.0 63.0 379.5 459.5" aria-hidden="true" class="boil">
+
+<g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="152" y="478" width="300" height="38" rx="12" fill="#3A5C48"/>
+<rect x="184" y="70" width="236" height="410" rx="34" fill="#25392E" transform="translate(8 10)"/>
+<rect x="184" y="70" width="236" height="410" rx="34" fill="#3A5C48"/>
+<path d="M184 104 Q184 70 218 70 H386 Q420 70 420 104 V250 H184 Z" fill="#F7F0E1"/>
+<rect x="184" y="250" width="236" height="16" fill="#AEC5A2"/>
+<rect x="214" y="106" width="176" height="110" rx="14" fill="#3A5C48"/>
+<rect id="gauge" x="222" y="210" width="160" height="0" rx="8" fill="#EDCB6E"/><rect x="232" y="124" width="104" height="18" rx="9" fill="#AEC5A2" stroke-width="4"/>
+<rect x="232" y="156" width="70" height="18" rx="9" fill="#AEC5A2" stroke-width="4"/>
+<circle cx="364" cy="186" r="12" fill="#EDCB6E" stroke-width="5"/>
+<rect x="226" y="300" width="152" height="70" rx="12" fill="#F7F0E1"/>
+</g>
+<text x="302" y="348" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="34" fill="#3A5C48">JET A-1</text>
+<g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M420 160 H456 Q486 160 486 190 V420 Q486 450 456 450 H440" stroke-width="24"/><path d="M420 160 H456 Q486 160 486 190 V420 Q486 450 456 450 H440" stroke="#AEC5A2" stroke-width="12"/></g>
+<g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M470 128 H506 Q518 128 518 140 V210 Q518 222 506 222 H492 L476 252 H460 L470 214 Z" fill="#F7F0E1"/><rect x="496" y="146" width="10" height="56" rx="5" fill="#AEC5A2" stroke-width="4"/></g>
+<g stroke="#AEC5A2" stroke-width="5" stroke-linecap="round" fill="none"><path d="M210 300 Q210 286 222 284"/><path d="M206 396 V440"/></g>
+<path d="M204 96 Q208 84 222 82" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+</svg>
+<div class="receipt" aria-live="polite"><p><span>Kérosène</span><span id="kL">409 L</span></p><p><span>Taxe actuelle</span><span>0 €</span></p><p class="tot"><span>En plus</span><span id="kEur">+ 278 €</span></p></div>
+</div>
+</div></section>
+
+<section class="band dk jev" id="jevons" style="border-block:3px solid var(--ink)" data-say="Plus sobre… mais on vole plus. Étrange, non ?" data-emo="blasee"><div class="wrap grid2">
+<div><p class="step">L'effet rebond</p>
+<h2>Des avions plus sobres, et pourtant plus d'émissions</h2>
+<p class="lead">C'est le paradoxe de Jevons : quand une technologie consomme moins, elle coûte moins cher, et on s'en sert davantage.</p>
+<div class="jsteps"><p id="j1">Les avions consomment 5 à 6 fois moins de carburant qu'il y a 50 ans.</p><p id="j2">Les billets deviennent moins chers : −350 € sur un vol de 4 h depuis 2000.</p><p id="j3">On vole beaucoup plus : les émissions totales continuent de grimper.</p></div></div>
+<div class="jfig"><svg viewBox="0 0 520 380" role="img" aria-label="Schéma : l'efficacité par passager monte, les émissions totales montent encore plus">
+<path d="M40 340H500M40 340V30" stroke="#F5EEDC" stroke-width="3"/>
+<path id="jEff" d="M40 300 C150 270 260 200 480 130" fill="none" stroke="#A8C69F" stroke-width="8" stroke-linecap="round"/>
+<path id="jEmi" d="M40 320 C160 300 260 250 340 170 S440 60 480 40" fill="none" stroke="#E8D9BC" stroke-width="8" stroke-linecap="round"/>
+<text x="300" y="232" font-family="Shantell Sans, cursive" font-size="20" fill="#A8C69F" id="tEff">efficacité par passager</text>
+<text x="250" y="90" font-family="Shantell Sans, cursive" font-size="20" fill="#E8D9BC" id="tEmi">émissions totales</text>
+<text x="44" y="366" font-family="Inter, sans-serif" font-size="15" fill="#C7D8C0">il y a 50 ans</text><text x="500" y="366" text-anchor="end" font-family="Inter, sans-serif" font-size="15" fill="#C7D8C0">aujourd'hui</text>
+<image href="assets/avion.svg" x="440" y="10" width="70" height="35" id="jPlane"/>
+</svg></div>
+</div></section>
+
+<section class="band" id="cartes" data-say="Le monde entier… version France !" data-emo="amoureuse"><div class="wrap">
+<p class="step">Les alternatives</p>
+<h2>Envie d'ailleurs ? Il est à quelques gares d'ici</h2>
+<p class="lead">Chaque coin de France ressemble à un bout du monde, et tous sont proches d'une gare.</p>
+<div class="carou">
+<button class="btn arrow ghost" id="prevPc" aria-label="Carte précédente">←</button>
+<div class="deck" id="deck" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Cartes postales des sites"></div>
+<button class="btn arrow" id="nextPc" aria-label="Carte suivante">→</button>
+</div>
+<div class="dots" id="pcDots" aria-hidden="true"></div>
+</div></section>
+
+<section class="night" id="night" data-say="Chut… je m’endors dans le train de nuit. Rejoins-moi !" data-emo="endormie">
+<div class="sky" id="sky" aria-hidden="true"></div><div class="moon" id="moon" aria-hidden="true"></div>
+<div class="band wrap" style="padding-bottom:200px">
+<p class="step" style="color:inherit">Le duel du train de nuit</p>
+<h2 style="max-width:17ch">Le train de nuit revient sur les rails</h2>
+<p class="word" id="flyg" aria-label="Flygskam">flygskam</p>
+<p class="lead" style="color:inherit;opacity:.85" id="flygT">En Suède, depuis 2018, on parle de la honte de prendre l'avion…</p>
+</div>
+<svg class="ntr" id="ntrain" viewBox="40 40 2050 296" aria-hidden="true"><path d="M30 322H2080" stroke="#25392E" stroke-width="8" stroke-linecap="round"/><g transform="translate(0 0)" stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="86" y="262" width="580" height="30" rx="8" fill="#25392E"/><path d="M86 52 H664 A26 26 0 0 1 690 78 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 V78 A26 26 0 0 1 86 52 Z" fill="#F7F0E1"/><path d="M60 210 H690 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 Z" fill="#3A5C48"/><path d="M60 192 H690 V210 H60 Z" fill="#AEC5A2"/><rect x="92" y="84" width="566" height="84" rx="20" fill="#3A5C48"/><g fill="#3A5C48"><circle cx="150" cy="292" r="30"/><circle cx="234" cy="292" r="30"/><circle cx="510" cy="292" r="30"/><circle cx="594" cy="292" r="30"/></g><g fill="#AEC5A2" stroke-width="4"><circle cx="150" cy="292" r="11"/><circle cx="234" cy="292" r="11"/><circle cx="510" cy="292" r="11"/><circle cx="594" cy="292" r="11"/></g></g><rect x="688" y="230" width="34" height="18" fill="#25392E"/><g transform="translate(660 0)" stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="86" y="262" width="580" height="30" rx="8" fill="#25392E"/><path d="M86 52 H664 A26 26 0 0 1 690 78 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 V78 A26 26 0 0 1 86 52 Z" fill="#F7F0E1"/><path d="M60 210 H690 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 Z" fill="#3A5C48"/><path d="M60 192 H690 V210 H60 Z" fill="#AEC5A2"/><rect x="92" y="84" width="566" height="84" rx="20" fill="#3A5C48"/><g fill="#3A5C48"><circle cx="150" cy="292" r="30"/><circle cx="234" cy="292" r="30"/><circle cx="510" cy="292" r="30"/><circle cx="594" cy="292" r="30"/></g><g fill="#AEC5A2" stroke-width="4"><circle cx="150" cy="292" r="11"/><circle cx="234" cy="292" r="11"/><circle cx="510" cy="292" r="11"/><circle cx="594" cy="292" r="11"/></g></g><rect x="1348" y="230" width="34" height="18" fill="#25392E"/><g transform="translate(1320 0)">
+  <g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- châssis -->
+    <rect x="86" y="262" width="580" height="30" rx="8" fill="#25392E"/>
+    <!-- caisse -->
+    <path d="M86 52 H560 C612 52 648 84 690 170 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 V78 A26 26 0 0 1 86 52 Z" fill="#F7F0E1"/>
+    <!-- bas de caisse foncé, comme les ailes de l'avion -->
+    <path d="M60 210 H690 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 Z" fill="#3A5C48"/>
+    <!-- liseré sauge, comme le dessous de l'avion -->
+    <path d="M60 192 H690 V210 H60 Z" fill="#AEC5A2"/>
+    <!-- bandeau de fenêtres -->
+    <rect x="92" y="84" width="318" height="78" rx="20" fill="#3A5C48"/>
+    <path d="M168 84 V162 M244 84 V162 M320 84 V162" fill="none"/>
+    <path d="M110 100 l22 -0 M186 100 h22 M262 100 h22 M338 100 h22" stroke="#AEC5A2" stroke-width="5" fill="none"/>
+    <!-- porte -->
+    <rect x="440" y="78" width="92" height="190" rx="12" fill="#AEC5A2"/>
+    <rect x="460" y="98" width="52" height="40" rx="10" fill="#F7F0E1"/>
+    <path d="M486 160 V240" fill="none" stroke-width="4"/>
+    <!-- pare-brise -->
+    <path d="M568 84 H588 C616 84 640 112 660 162 H568 A10 10 0 0 1 558 152 V94 A10 10 0 0 1 568 84 Z" fill="#3A5C48"/>
+    <path d="M584 100 C604 104 620 120 630 140" stroke="#AEC5A2" stroke-width="5" fill="none"/>
+    <!-- feuille emblème -->
+    <path d="M598 258 C590 240 600 222 626 220 C628 244 618 258 598 258 Z" fill="#AEC5A2" stroke-width="4"/>
+    <path d="M602 254 C608 242 616 232 622 224" fill="none" stroke-width="3"/>
+    <!-- phare -->
+    <circle cx="672" cy="190" r="9" fill="#EDCB6E" stroke-width="4"/>
+    <!-- roues -->
+    <g fill="#3A5C48">
+      <circle cx="150" cy="292" r="30"/><circle cx="234" cy="292" r="30"/>
+      <circle cx="510" cy="292" r="30"/><circle cx="594" cy="292" r="30"/>
+    </g>
+    <g fill="#AEC5A2" stroke-width="4">
+      <circle cx="150" cy="292" r="11"/><circle cx="234" cy="292" r="11"/>
+      <circle cx="510" cy="292" r="11"/><circle cx="594" cy="292" r="11"/>
+    </g>
+  </g>
+</g><g fill="#F3D98B" stroke="#25392E" stroke-width="4" id="wins"><rect x="106" y="96" width="72" height="60" rx="10"/><rect x="198" y="96" width="72" height="60" rx="10"/><rect x="290" y="96" width="72" height="60" rx="10"/><rect x="382" y="96" width="72" height="60" rx="10"/><rect x="474" y="96" width="72" height="60" rx="10"/><rect x="566" y="96" width="72" height="60" rx="10"/><rect x="766" y="96" width="72" height="60" rx="10"/><rect x="858" y="96" width="72" height="60" rx="10"/><rect x="950" y="96" width="72" height="60" rx="10"/><rect x="1042" y="96" width="72" height="60" rx="10"/><rect x="1134" y="96" width="72" height="60" rx="10"/><rect x="1226" y="96" width="72" height="60" rx="10"/></g><use id="inTrain" href="#pmini" x="1028" y="74" width="66" height="92" opacity="0"/></svg>
+</section>
+<section class="band" style="background:var(--cream)" data-say="Hier en panne, aujourd’hui de retour : bravo le train !" data-emo="fiere"><div class="wrap">
+<div class="duel">
+<div class="old"><p class="vs">Hier</p><h3>Le train de nuit en panne</h3><ul><li>2017 : seulement 2 lignes de nuit en France.</li><li>Décembre 2025 : fin de Paris–Vienne et Paris–Berlin, faute de subvention.</li><li>L'avion, lui, ne paie toujours pas de taxe sur son kérosène.</li></ul></div>
+<div class="new"><p class="vs">Aujourd'hui</p><h3>Le grand retour</h3><ul><li>2021 : réouverture de Paris–Nice et Paris–Tarbes.</li><li>26 mars 2026 : Paris–Berlin repart avec European Sleeper, via Bruxelles.</li><li>Environ 10 lignes de nuit promises en France d'ici 2030.</li><li>#tågskryt : en Suède, la fierté de prendre le train.</li></ul></div>
+</div>
+<div class="vote">
+<button class="btn" id="voteBtn" aria-pressed="false">Je teste le train de nuit pour la première fois !</button>
+<div><p class="vcount" id="vCount">0</p><p style="font-size:15px;color:var(--soft)">vote enregistré sur cet appareil</p></div>
+</div>
+</div></section>
+
+<section class="band" id="valise" data-say="On fait ma valise ensemble ?" data-emo="ravie"><div class="wrap">
+<p class="step">La valise légère</p>
+<h2>Dans ta valise… tu y penses ?</h2>
+<p class="lead">Une valise plus légère, c'est moins de carburant brûlé.</p>
+<div class="game">
+<div class="gL"><p class="items-h">Qu’est-ce que tu emportes ?</p><div class="items" id="items"></div>
+<div class="stat panel"><p class="feedback" id="fb" aria-live="polite">Choisis un premier objet.</p><p class="kgl"><span>Poids de la valise : <b id="kg">0 kg</b></span><span>Bons réflexes : <b id="good">0</b></span></p><div class="meter"><i id="meter"></i></div></div></div>
+<div class="panel gR">
+<div class="suit"><svg viewBox="83.0 63.0 433.5 449.5" aria-hidden="true" class="boil" id="caseSvg">
+  <g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ombre bas -->
+    <rect x="96" y="160" width="408" height="318" rx="40" fill="#25392E"/>
+    <!-- corps -->
+    <rect x="90" y="142" width="420" height="320" rx="40" fill="#3A5C48"/>
+    <!-- intérieur, visible quand le couvercle s'ouvre -->
+    <rect x="104" y="150" width="392" height="80" rx="26" fill="#25392E"/>
+    <!-- sangles -->
+    <rect x="176" y="222" width="44" height="240" rx="10" fill="#AEC5A2"/>
+    <rect x="380" y="222" width="44" height="240" rx="10" fill="#AEC5A2"/>
+    <path d="M198 250 V430 M402 250 V430" stroke-width="3.5" fill="none"/>
+    <!-- boucles -->
+    <rect x="168" y="232" width="60" height="34" rx="8" fill="#F7F0E1"/>
+    <rect x="372" y="232" width="60" height="34" rx="8" fill="#F7F0E1"/>
+    <!-- coins -->
+    <path d="M90 420 V422 Q90 462 130 462 H146 Q146 420 104 420 Z" fill="#F7F0E1"/>
+    <path d="M510 420 V422 Q510 462 470 462 H454 Q454 420 496 420 Z" fill="#F7F0E1"/>
+    <!-- autocollant feuille -->
+    <circle cx="300" cy="350" r="44" fill="#F7F0E1"/>
+    <path d="M286 374 C268 352 274 326 306 316 C320 342 312 366 286 374 Z" fill="#AEC5A2"/>
+    <path d="M288 370 Q296 346 304 324" fill="none" stroke-width="3.5"/>
+    <!-- roulettes -->
+    <circle cx="150" cy="486" r="20" fill="#3A5C48"/>
+    <circle cx="150" cy="486" r="7" fill="#AEC5A2" stroke-width="4"/>
+    <circle cx="450" cy="486" r="20" fill="#3A5C48"/>
+    <circle cx="450" cy="486" r="7" fill="#AEC5A2" stroke-width="4"/>
+  </g>
+  <!-- reflets -->
+  <g stroke="#AEC5A2" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M118 270 Q118 250 132 244"/>
+    <path d="M118 296 V330"/>
+  </g>
+  <g id="lid" stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- poignée -->
+    <path d="M222 132 V96 Q222 70 248 70 H352 Q378 70 378 96 V132 H350 V102 Q350 98 346 98 H254 Q250 98 250 102 V132 Z" fill="#F7F0E1"/>
+    <rect x="206" y="124" width="58" height="22" rx="8" fill="#3A5C48"/>
+    <rect x="336" y="124" width="58" height="22" rx="8" fill="#3A5C48"/>
+    <path d="M90 182 Q90 142 130 142 H470 Q510 142 510 182 V230 H90 Z" fill="#F7F0E1"/>
+    <path d="M90 214 H510 V230 H90 Z" fill="#AEC5A2"/>
+    <rect x="176" y="142" width="44" height="88" rx="10" fill="#AEC5A2"/>
+    <rect x="380" y="142" width="44" height="88" rx="10" fill="#AEC5A2"/>
+    <!-- fermoir -->
+    <rect x="276" y="196" width="48" height="40" rx="10" fill="#F7F0E1"/>
+    <circle cx="300" cy="216" r="8" fill="#EDCB6E"/>
+    <path d="M120 168 Q126 156 142 154" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  </g>
+</svg></div>
+<p class="items-h trayh">Dans la valise</p><div class="packed" id="packed" aria-live="polite"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band dk" id="photos" style="border-top:3px solid var(--ink)" data-say="Clic-clac ! Et ça pèse combien, une photo ?" data-emo="complice"><div class="wrap">
+<p class="step">Le poids invisible des souvenirs</p>
+<h2>Tes photos de vacances voyagent aussi</h2>
+<p class="lead">Une story postée depuis la plage passe par des antennes, des routeurs et des centres de données. Le « virtuel » a un poids bien réel.</p>
+<div class="kfig">
+<div><b>3 à 4 %</b><span>des émissions mondiales de gaz à effet de serre viennent du numérique.</span></div>
+<div><b>4,4 %</b><span>de l'empreinte carbone de la France, en 2022.</span></div>
+<div><b>× 3</b><span>Un Go en 4G ou 5G consomme environ 3 fois plus d'énergie qu'en Wi-Fi sur la fibre.</span></div>
+</div>
+
+<div class="grid2 ph" style="margin-top:40px">
+<div class="panel" style="color:var(--ink)">
+<p class="items-h">Tes vacances en photos</p>
+<div class="phx"><div class="phg" role="group" aria-label="Profil de voyageur"><span>Profil :</span><button class="btn" data-prof="20,0,7" aria-pressed="false">Minimaliste</button><button class="btn" data-prof="60,5,14" aria-pressed="true">Classique</button><button class="btn" data-prof="200,20,21" aria-pressed="false">Vlogueur</button></div><div class="phg" role="group" aria-label="Réseau utilisé"><span>J'envoie en :</span><button class="btn" data-net="4g" aria-pressed="true">4G / 5G</button><button class="btn" data-net="wifi" aria-pressed="false">Wi-Fi</button></div></div>
+<div class="ctl"><label for="phN">Photos par jour <span id="phNv">60</span></label><input type="range" id="phN" min="0" max="200" step="5" value="60"></div>
+<div class="ctl"><label for="phV">Minutes de vidéo 4K par jour <span id="phVv">5 min</span></label><input type="range" id="phV" min="0" max="30" step="1" value="5"></div>
+<div class="ctl"><label for="phD">Durée du séjour <span id="phDv">14 jours</span></label><input type="range" id="phD" min="1" max="21" step="1" value="14"></div>
+<div class="phone">
+<svg viewBox="0 0 126 226" aria-hidden="true"><rect x="12" y="12" width="108" height="208" rx="22" fill="#25392E"/><rect x="6" y="6" width="108" height="208" rx="22" fill="#F7F0E1" stroke="#25392E" stroke-width="5"/><rect x="18" y="30" width="84" height="150" rx="10" fill="#3A5C48" stroke="#25392E" stroke-width="3"/><rect id="phFill" x="18" y="180" width="84" height="0" rx="8" fill="#AEC5A2"/><rect x="18" y="30" width="84" height="150" rx="10" fill="none" stroke="#25392E" stroke-width="3"/><rect x="46" y="14" width="28" height="7" rx="3.5" fill="#3A5C48" stroke="#25392E" stroke-width="2.5"/><rect x="44" y="190" width="32" height="9" rx="4.5" fill="#AEC5A2" stroke="#25392E" stroke-width="2.5"/><path d="M26 44 Q26 38 32 37" stroke="#AEC5A2" stroke-width="3" fill="none" stroke-linecap="round"/><g id="phCam" stroke="#25392E" stroke-width="3" fill="#F7F0E1"><rect x="38" y="88" width="44" height="32" rx="6"/><circle cx="60" cy="104" r="9"/><circle cx="60" cy="104" r="3.5" fill="#EDCB6E"/></g></svg>
+<div><p class="gbig" id="phGo">28 Go</p><p style="font-size:16px;margin-top:6px">envoyés en <span id="phNetT">4G</span> pendant le séjour</p><p style="font-size:16px;margin-top:4px">soit <b id="phKg">1,4 kg</b> de CO2e pour le réseau</p></div>
+</div>
+</div>
+<div class="scale">
+<p class="items-h" style="color:var(--cream)">Ta story contre le train</p>
+<p style="font-size:17px">À gauche, tous tes envois du séjour. À droite, un Paris–Lyon en TGV (429 km).</p>
+<svg viewBox="0 0 440 275" aria-hidden="true">
+<rect x="211" y="70" width="18" height="152" rx="8" fill="#F7F0E1" stroke="#25392E" stroke-width="3"/><rect x="211" y="188" width="18" height="34" rx="0" fill="#AEC5A2" stroke="#25392E" stroke-width="3"/><path d="M184 222 Q184 208 198 208 H242 Q256 208 256 222 Z" fill="#F7F0E1" stroke="#25392E" stroke-width="3" stroke-linejoin="round"/><rect x="150.0" y="222" width="140" height="20" rx="8" fill="#3A5C48" stroke="#25392E" stroke-width="3"/><path d="M162.0 232 H278.0" stroke="#AEC5A2" stroke-width="2.5" stroke-linecap="round"/>
+<g id="phBeam"><rect x="50" y="61" width="340" height="18" rx="9" fill="#3A5C48" stroke="#25392E" stroke-width="3"/><path d="M72 67 H150" stroke="#AEC5A2" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="70" r="6" fill="#F7F0E1" stroke="#25392E" stroke-width="2.4000000000000004"/><circle cx="380" cy="70" r="6" fill="#F7F0E1" stroke="#25392E" stroke-width="2.4000000000000004"/>
+<g id="phPanL"><path d="M60 70L20 144M60 70L100 144" stroke="#F7F0E1" stroke-width="2.5" stroke-linecap="round"/><path d="M16 150 H104 Q102 176 60 176 Q18 176 16 150 Z" fill="#3A5C48" stroke="#25392E" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="142" width="96" height="12" rx="6" fill="#F7F0E1" stroke="#25392E" stroke-width="3"/><path d="M34 162 Q48 170 64 170" stroke="#AEC5A2" stroke-width="2.5" fill="none" stroke-linecap="round"/><svg x="44" y="96" width="32" height="50" viewBox="180 24 238 494" overflow="visible">
+
+<g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="196" y="40" width="216" height="470" rx="40" fill="#25392E"/>
+<rect x="188" y="30" width="216" height="470" rx="40" fill="#F7F0E1"/>
+<rect x="210" y="76" width="172" height="360" rx="18" fill="#3A5C48"/>
+<rect x="262" y="48" width="68" height="14" rx="7" fill="#3A5C48" stroke-width="4"/>
+<rect x="256" y="456" width="80" height="18" rx="9" fill="#AEC5A2" stroke-width="4"/>
+<rect x="232" y="170" width="128" height="160" rx="14" fill="#F7F0E1"/>
+<path d="M238 318 L282 256 L308 288 L326 266 L354 318 Z" fill="#AEC5A2" stroke-width="5"/>
+<circle cx="330" cy="208" r="14" fill="#EDCB6E" stroke-width="5"/>
+</g>
+<g stroke="#AEC5A2" stroke-width="5" stroke-linecap="round" fill="none"><path d="M226 100 Q226 90 236 88"/><path d="M226 118 V150"/></g>
+<path d="M210 60 Q212 48 226 44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+</svg></g>
+<g id="phPanR"><path d="M380 70L340 144M380 70L420 144" stroke="#F7F0E1" stroke-width="2.5" stroke-linecap="round"/><path d="M336 150 H424 Q422 176 380 176 Q338 176 336 150 Z" fill="#3A5C48" stroke="#25392E" stroke-width="3" stroke-linejoin="round"/><rect x="332" y="142" width="96" height="12" rx="6" fill="#F7F0E1" stroke="#25392E" stroke-width="3"/><path d="M354 162 Q368 170 384 170" stroke="#AEC5A2" stroke-width="2.5" fill="none" stroke-linecap="round"/><svg x="336" y="112" width="88" height="40" viewBox="53.0 44.8 643.9 283.5" overflow="visible">
+  <g stroke="#25392E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- châssis -->
+    <rect x="86" y="262" width="580" height="30" rx="8" fill="#25392E"/>
+    <!-- caisse -->
+    <path d="M86 52 H560 C612 52 648 84 690 170 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 V78 A26 26 0 0 1 86 52 Z" fill="#F7F0E1"/>
+    <!-- bas de caisse foncé, comme les ailes de l'avion -->
+    <path d="M60 210 H690 V246 A22 22 0 0 1 668 268 H86 A26 26 0 0 1 60 242 Z" fill="#3A5C48"/>
+    <!-- liseré sauge, comme le dessous de l'avion -->
+    <path d="M60 192 H690 V210 H60 Z" fill="#AEC5A2"/>
+    <!-- bandeau de fenêtres -->
+    <rect x="92" y="84" width="318" height="78" rx="20" fill="#3A5C48"/>
+    <path d="M168 84 V162 M244 84 V162 M320 84 V162" fill="none"/>
+    <path d="M110 100 l22 -0 M186 100 h22 M262 100 h22 M338 100 h22" stroke="#AEC5A2" stroke-width="5" fill="none"/>
+    <!-- porte -->
+    <rect x="440" y="78" width="92" height="190" rx="12" fill="#AEC5A2"/>
+    <rect x="460" y="98" width="52" height="40" rx="10" fill="#F7F0E1"/>
+    <path d="M486 160 V240" fill="none" stroke-width="4"/>
+    <!-- pare-brise -->
+    <path d="M568 84 H588 C616 84 640 112 660 162 H568 A10 10 0 0 1 558 152 V94 A10 10 0 0 1 568 84 Z" fill="#3A5C48"/>
+    <path d="M584 100 C604 104 620 120 630 140" stroke="#AEC5A2" stroke-width="5" fill="none"/>
+    <!-- feuille emblème -->
+    <path d="M598 258 C590 240 600 222 626 220 C628 244 618 258 598 258 Z" fill="#AEC5A2" stroke-width="4"/>
+    <path d="M602 254 C608 242 616 232 622 224" fill="none" stroke-width="3"/>
+    <!-- phare -->
+    <circle cx="672" cy="190" r="9" fill="#EDCB6E" stroke-width="4"/>
+    <!-- roues -->
+    <g fill="#3A5C48">
+      <circle cx="150" cy="292" r="30"/><circle cx="234" cy="292" r="30"/>
+      <circle cx="510" cy="292" r="30"/><circle cx="594" cy="292" r="30"/>
+    </g>
+    <g fill="#AEC5A2" stroke-width="4">
+      <circle cx="150" cy="292" r="11"/><circle cx="234" cy="292" r="11"/>
+      <circle cx="510" cy="292" r="11"/><circle cx="594" cy="292" r="11"/>
+    </g>
+  </g>
+</svg></g>
+</g><path d="M220 36 L228 52 H212 Z" fill="#F7F0E1" stroke="#25392E" stroke-width="3" stroke-linejoin="round"/><circle cx="220" cy="70" r="15" fill="#3A5C48" stroke="#25392E" stroke-width="3"/><circle cx="220" cy="70" r="6.5" fill="#EDCB6E" stroke="#25392E" stroke-width="2.0999999999999996"/>
+<text x="70" y="262" text-anchor="middle" fill="#F5EEDC" font-family="Shantell Sans, cursive" font-weight="800" font-size="22" id="balL">1,4 kg</text><text x="370" y="262" text-anchor="middle" fill="#F5EEDC" font-family="Shantell Sans, cursive" font-weight="800" font-size="22">1,5 kg</text>
+</svg>
+<p style="font-size:19px;font-weight:600;margin-top:8px" id="phTrain" aria-live="polite">Tes envois pèsent autant que 394 km en TGV.</p>
+</div>
+</div>
+
+</div></section>
+<section class="band dk" id="photos2" style="border-bottom:3px solid var(--ink)" data-say="Et si on faisait le tri dans tes souvenirs ?" data-emo="contente"><div class="wrap">
+<p class="step">Le grand ménage</p>
+<div class="panel" style="color:var(--ink);margin-top:40px">
+<p class="items-h">Ma galerie dans le Cloud</p>
+<p style="font-size:17px">Photos floues, doublons, photos de poche… Elles dorment sur des serveurs et repartent à chaque sauvegarde. Chaque vignette représente un album d'environ 200 Mo.</p>
+<div class="store"><p><span>Espace occupé dans le Cloud</span><b id="cloudUse">2,4 Go</b></p><div class="meter"><i id="cloudBar" style="width:100%"></i></div></div>
+<div class="cloud" id="cloud"></div>
+<div class="clean"><button class="btn" id="cleanBtn">Nettoyer mes souvenirs inutiles</button><p style="font-weight:700;font-size:18px" id="cleanRes" aria-live="polite"></p></div>
+<p id="cleanMsg" style="font-size:17px;margin-top:14px;min-height:52px" aria-live="polite"></p>
+</div>
+
+</div></section>
+
+<section class="band" id="carnet" data-say="À toi de jouer : remplis mon carnet !" data-emo="contente"><div class="wrap">
+<p class="step">Mon carnet de voyage</p>
+<h2>Et toi, qu'est-ce qui te tente pour tes prochaines vacances ?</h2>
+
+<div class="polls" id="polls"></div>
+<div class="carnet dk"><b id="score">0 tampon sur 3</b><div class="tips"><span>Commerces indépendants</span><span>Transports en commun et vélo</span><span>Local et de saison</span><span>Ne rien cueillir</span><span>Bagages légers</span></div></div>
+<p style="margin-top:32px"><a class="btn" href="https://impactco2.fr">Calculer mon trajet avec l'ADEME</a></p>
+</div></section>
+<footer id="sources"><div class="wrap">
+<div class="fhead"><p class="fkick">Un projet réalisé pour</p>
+<div class="flogos"><figure class="flogo"><img src="assets/logos/rf.png" alt="République française" width="162" height="144"></figure><figure class="flogo"><img src="assets/logos/ademe.svg" alt="ADEME, Agence de la transition écologique" width="124" height="144"></figure></div></div>
+<h2 class="fsrc-h">Sources</h2>
+<ol class="fsrc">
+<li><strong>QQF, « Tourisme au kilomètre ».</strong> Record de 230 409 vols le 25 juillet 2019 ; +180 % d'arrivées internationales entre 2000 et 2019 ; 53 % des émissions du tourisme dues à l'avion ; 1 t de CO2 pour un Paris–New York et ses équivalences ; 1 km d'avion = 73 km de train ; billet −350 € ; avions 5 à 6 fois plus sobres ; 9 %, 46 % et 33 % des Français ; sites et distances aux gares ; conseils pour la valise ; trains de nuit.</li>
+<li><strong>ADEME, bilan des émissions de gaz à effet de serre du tourisme (2022).</strong> 11 % des émissions françaises ; jusqu'à +211 % de consommation d'eau dans certaines communes touristiques.</li>
+<li><strong>Insee, empreinte carbone du tourisme (2023).</strong> 49 Mt CO2e pour les touristes résidents, 25,5 Mt pour les non-résidents (66 % et 34 %).</li>
+<li><strong>Banque des Territoires (2025).</strong> 102 millions de visiteurs étrangers en France.</li>
+<li><strong>Gössling S. et Humpe A. (2020), Global Environmental Change.</strong> Moins de 1 % de la population mondiale émet plus de 50 % des émissions de l'aviation commerciale.</li>
+<li><strong>Crédoc et ANCV (2025).</strong> 63 % des 15-69 ans sont partis en vacances en 2025.</li>
+<li><strong>ONU Tourisme (2026).</strong> Arrivées internationales en 2019 et en 2025.</li>
+<li><strong>European Sleeper (2026).</strong> Reprise du Paris–Berlin de nuit, via Bruxelles.</li>
+<li><strong>The Shift Project (2021).</strong> 3 à 4 % des émissions mondiales viennent du numérique.</li>
+<li><strong>ADEME et Arcep, empreinte environnementale du numérique (données 2022).</strong> 4,4 % de l'empreinte carbone de la France ; environ 49 g CO2e par Go sur le réseau mobile ; 4G et 5G environ 3 fois plus énergivores que le Wi-Fi sur fibre.</li>
+<li><strong>SNCF Voyageurs, comparateur carbone.</strong> 3,5 g CO2e par km en TGV, fabrication incluse.</li>
+</ol>
+<p class="fnotes"><strong>Notes de calcul.</strong> Tokyo est estimé proportionnellement à la distance ; voiture thermique ≈ 0,22 kg CO2e par km. Simulateur du kérosène : consommation par passager et taxe modifiables, distances à vol d'oiseau arrondies. Photos : ≈ 4 Mo la photo, ≈ 350 Mo la minute de vidéo 4K, seul le réseau est compté ; en Wi-Fi, émissions du réseau divisées par 3 (approximation tirée du ratio d'énergie de l'Arcep). Balance : 1 petit avion = 1 aller-retour Paris–Marseille, 1 maison = 1 mois de chauffage, 1 voiture = 500 km. Le schéma de l'effet rebond est illustratif, sans échelle. Poids de la valise indicatifs. Le compteur de votes et les tampons restent sur ton appareil.</p>
+<div class="fcred"><p>SAÉ 3.Crea.03 — Alexandre Brunet, Quentin Burlot · BUT MMI, IUT du Limousin</p><a href="#top">Retour en haut ↑</a></div>
+</div></footer>
+
+<div class="rail" aria-hidden="true"><div id="mWrap"><div id="mFade"><div class="bubble" id="bubble">Salut ! Moi c'est Pousse. Descends, je te suis.</div><span class="shadow"></span>
+<svg id="mSvg" class="boil" viewBox="0 0 80 112">
+<g id="mBody">
+<path d="M40 33C30 11 10 13 13 28C23 33 33 35 40 33Z" fill="#AEC5A2" stroke="#25392E" stroke-width="3" stroke-linejoin="round"/><path d="M40 33C30 11 10 13 13 28" fill="none" stroke="#6E9F6B" stroke-width="1.6" transform="translate(6 2) scale(.8)"/>
+<g id="leafR" style="transform-origin:40px 33px"><path d="M40 33C50 9 71 13 67 28C57 34 47 35 40 33Z" fill="#6E9F6B" stroke="#25392E" stroke-width="3" stroke-linejoin="round"/><path d="M42 31C50 22 58 18 64 20" fill="none" stroke="#AEC5A2" stroke-width="1.6" stroke-linecap="round"/></g>
+<path d="M40 33V43" stroke="#25392E" stroke-width="3" stroke-linecap="round"/>
+<rect x="55" y="52" width="17" height="29" rx="6" fill="#6E9F6B" stroke="#25392E" stroke-width="3"/><path d="M58 60h11" stroke="#25392E" stroke-width="2"/>
+<ellipse cx="40" cy="68" rx="24" ry="27" fill="#F7F0E1" stroke="#25392E" stroke-width="3"/>
+<path d="M52 49C55 57 56 66 54 76" fill="none" stroke="#3A5C48" stroke-width="3" stroke-linecap="round"/>
+<g id="eyes"><ellipse cx="33" cy="62" rx="3" ry="3.6" fill="#25392E"/><ellipse cx="47" cy="62" rx="3" ry="3.6" fill="#25392E"/><circle cx="34" cy="60.8" r="1" fill="#F7F0E1"/><circle cx="48" cy="60.8" r="1" fill="#F7F0E1"/></g>
+<circle cx="27.5" cy="70" r="3.6" fill="#E8B9A0" opacity=".75"/><circle cx="52.5" cy="70" r="3.6" fill="#E8B9A0" opacity=".75"/>
+<g id="mouth"><path d="M34.5 73Q40 78.5 45.5 73" fill="none" stroke="#25392E" stroke-width="3" stroke-linecap="round"/></g>
+<g id="armL" style="transform-origin:18px 70px"><path d="M17 69C11 74 10 80 12 84" fill="none" stroke="#25392E" stroke-width="3" stroke-linecap="round"/></g>
+</g>
+<g id="legL" style="transform-origin:33px 93px"><path d="M33 93L31 105" stroke="#25392E" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="29" cy="106.5" rx="6.5" ry="3.6" fill="#3A5C48" stroke="#25392E" stroke-width="1.6"/></g>
+<g id="legR" style="transform-origin:47px 93px"><path d="M47 93L49 105" stroke="#25392E" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="51" cy="106.5" rx="6.5" ry="3.6" fill="#3A5C48" stroke="#25392E" stroke-width="1.6"/></g>
+<g id="emoX"></g></svg></div></div></div>
+<div class="leafs" id="leafs" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>
