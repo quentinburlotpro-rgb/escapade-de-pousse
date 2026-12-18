@@ -243,6 +243,21 @@ $$('[data-d]').forEach((b) => b.addEventListener('click', () => { bal.d = +b.dat
 $$('[data-eq]').forEach((b) => b.addEventListener('click', () => { bal.eq = b.dataset.eq; $$('[data-eq]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); setBal(true); }));
 setBal(false);
 
+/* interrupteurs groupés : une pastille glisse sous le choix actif */
+$$('.seg').forEach((g) => {
+  const ind = document.createElement('i'); ind.className = 'seg-ind'; ind.setAttribute('aria-hidden', 'true'); g.prepend(ind);
+  const move = () => {
+    const b = g.querySelector('[aria-pressed="true"]');
+    if (!b || !b.offsetWidth) { ind.style.opacity = 0; return; }
+    ind.style.opacity = 1; ind.style.width = b.offsetWidth + 'px'; ind.style.height = b.offsetHeight + 'px';
+    ind.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+  };
+  new MutationObserver(move).observe(g, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+  addEventListener('resize', move); move();
+  if (document.fonts) document.fonts.ready.then(move);
+  requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add('ready')));
+});
+
 /* curseurs dessinés : la partie remplie suit la valeur */
 const fillRng = (r) => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min)) * 100 + '%');
 const fillAll = () => $$('.rng').forEach(fillRng);
@@ -457,6 +472,7 @@ paintPolls(-1);
 /* ---------- animations au scroll ---------- */
 if (hasG) {
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   if (!reduce) {
     const h = $('#heroT'); h.innerHTML = h.textContent.split(' ').map((w) => `<span style="display:inline-block;white-space:nowrap">${[...w].map((c) => `<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
@@ -497,14 +513,14 @@ if (hasG) {
     pauseOffscreen($('#night'), [gsap.to('#wins rect', { opacity: .4, duration: .7, stagger: { each: .14, repeat: -1, yoyo: true } })]);
     ScrollTrigger.create({ trigger: '#flyg', start: 'top 75%', once: true, onEnter: () => scramble($('#flyg'), 'flygskam', () => setTimeout(() => { $('#flygT').textContent = '… mais aujourd’hui on parle surtout de tågskryt : la fierté de prendre le train.'; scramble($('#flyg'), 'tågskryt'); }, 1400)) });
     { /* hier, aujourd'hui : la carte « hier » arrive, la flèche tourne, puis les lignes de nuit s'allument une à une */
-      const n = { v: 2 }, nEl = $('#duelN');
+      const n = { v: 2 }, nEl = $('#duelN'), narrow = matchMedia('(max-width:760px)').matches;
       gsap.timeline({ scrollTrigger: { trigger: '.duel', start: 'top 78%' } })
-        .from('.dc.old', { x: -70, opacity: 0, rotate: -7, duration: .7, ease: 'back.out(1.4)' })
-        .from('.dc.old .tl li', { x: -18, opacity: 0, stagger: .1, duration: .4, ease: 'power2.out' }, '-=.35')
+        .from('.dc.old', { x: narrow ? 0 : -70, y: narrow ? 30 : 0, opacity: 0, rotate: -7, duration: .7, ease: 'back.out(1.4)' })
+        .from('.dc.old .tl li', { x: narrow ? 0 : -18, y: narrow ? 10 : 0, opacity: 0, stagger: .1, duration: .4, ease: 'power2.out' }, '-=.35')
         .from('.dc.old .lc i', { scale: 0, stagger: .03, duration: .3, ease: 'back.out(3)' }, '-=.2')
         .from('.vsb', { scale: 0, rotate: '-=200', duration: .6, ease: 'back.out(2)' }, '-=.15')
-        .from('.dc.new', { x: 70, opacity: 0, rotate: 7, duration: .7, ease: 'back.out(1.4)' }, '-=.25')
-        .from('.dc.new .tl li', { x: 18, opacity: 0, stagger: .1, duration: .4, ease: 'power2.out' }, '-=.35')
+        .from('.dc.new', { x: narrow ? 0 : 70, y: narrow ? 30 : 0, opacity: 0, rotate: 7, duration: .7, ease: 'back.out(1.4)' }, '-=.25')
+        .from('.dc.new .tl li', { x: narrow ? 0 : 18, y: narrow ? 10 : 0, opacity: 0, stagger: .1, duration: .4, ease: 'power2.out' }, '-=.35')
         .from('.dc.new .lc i.on', { scale: 0, opacity: 0, stagger: .07, duration: .35, ease: 'back.out(3)' }, '-=.1')
         .fromTo(n, { v: 2 }, { v: 10, duration: .7, ease: 'none', onUpdate: () => { nEl.textContent = Math.round(n.v); } }, '<');
     }
