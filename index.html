@@ -359,14 +359,30 @@
   </g>
 </g><g fill="#F3D98B" stroke="#25392E" stroke-width="4" id="wins"><rect x="106" y="96" width="72" height="60" rx="10"/><rect x="198" y="96" width="72" height="60" rx="10"/><rect x="290" y="96" width="72" height="60" rx="10"/><rect x="382" y="96" width="72" height="60" rx="10"/><rect x="474" y="96" width="72" height="60" rx="10"/><rect x="566" y="96" width="72" height="60" rx="10"/><rect x="766" y="96" width="72" height="60" rx="10"/><rect x="858" y="96" width="72" height="60" rx="10"/><rect x="950" y="96" width="72" height="60" rx="10"/><rect x="1042" y="96" width="72" height="60" rx="10"/><rect x="1134" y="96" width="72" height="60" rx="10"/><rect x="1226" y="96" width="72" height="60" rx="10"/></g><use id="inTrain" href="#pmini" x="1028" y="74" width="66" height="92" opacity="0"/></svg>
 </section>
-<section class="band" style="background:var(--cream)" data-say="Hier en panne, aujourd’hui de retour : bravo le train !" data-emo="fiere"><div class="wrap">
+<section class="band" id="duel" data-say="Hier en panne, aujourd’hui de retour : bravo le train !" data-emo="fiere"><div class="wrap">
+<p class="step">Hier, aujourd'hui</p>
+<h2>Le train de nuit revient de loin</h2>
 <div class="duel">
-<div class="old"><p class="vs">Hier</p><h3>Le train de nuit en panne</h3><ul><li>2017 : seulement 2 lignes de nuit en France.</li><li>Décembre 2025 : fin de Paris–Vienne et Paris–Berlin, faute de subvention.</li><li>L'avion, lui, ne paie toujours pas de taxe sur son kérosène.</li></ul></div>
-<div class="new"><p class="vs">Aujourd'hui</p><h3>Le grand retour</h3><ul><li>2021 : réouverture de Paris–Nice et Paris–Tarbes.</li><li>26 mars 2026 : Paris–Berlin repart avec European Sleeper, via Bruxelles.</li><li>Environ 10 lignes de nuit promises en France d'ici 2030.</li><li>#tågskryt : en Suède, la fierté de prendre le train.</li></ul></div>
-</div>
-<div class="vote">
-<button class="btn" id="voteBtn" aria-pressed="false">Je teste le train de nuit pour la première fois !</button>
-<div><p class="vcount" id="vCount">0</p><p style="font-size:15px;color:var(--soft)">vote enregistré sur cet appareil</p></div>
+<article class="dc old">
+<header><span class="tag">Hier</span><h3>En panne</h3></header>
+<ol class="tl">
+<li><b>2017</b><span>Seulement 2 lignes de nuit en France.</span></li>
+<li><b>Décembre 2025</b><span>Fin de Paris–Vienne et Paris–Berlin, faute de subvention.</span></li>
+<li><b>Et l'avion ?</b><span>Il ne paie toujours pas de taxe sur son kérosène.</span></li>
+</ol>
+<div class="lines"><span class="lc" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p><b>2</b> lignes de nuit en 2017</p></div>
+</article>
+<div class="vsb" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 20H30M22 11L31 20L22 29" fill="none" stroke="#25392E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<article class="dc new">
+<header><span class="tag">Aujourd'hui</span><h3>Le grand retour</h3></header>
+<ol class="tl">
+<li><b>2021</b><span>Réouverture de Paris–Nice et Paris–Tarbes.</span></li>
+<li><b>26 mars 2026</b><span>Paris–Berlin repart avec European Sleeper, via Bruxelles.</span></li>
+<li><b>D'ici 2030</b><span>Environ 10 lignes de nuit promises en France.</span></li>
+<li><b>#tågskryt</b><span>En Suède, la fierté de prendre le train.</span></li>
+</ol>
+<div class="lines"><span class="lc" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><p><b id="duelN">10</b> lignes promises d'ici 2030</p></div>
+</article>
 </div>
 </div></section>
 
@@ -564,6 +580,7 @@
 
 <div class="rail" aria-hidden="true"><div id="mWrap"><div id="mFade"><div class="bubble" id="bubble">Salut ! Moi c'est Pousse. Descends, je te suis.</div><span class="shadow"></span>
 <svg id="mSvg" class="boil" viewBox="0 0 80 112">
+<g id="mFlip">
 <g id="mBody">
 <path d="M40 33C30 11 10 13 13 28C23 33 33 35 40 33Z" fill="#AEC5A2" stroke="#25392E" stroke-width="3" stroke-linejoin="round"/><path d="M40 33C30 11 10 13 13 28" fill="none" stroke="#6E9F6B" stroke-width="1.6" transform="translate(6 2) scale(.8)"/>
 <g id="leafR" style="transform-origin:40px 33px"><path d="M40 33C50 9 71 13 67 28C57 34 47 35 40 33Z" fill="#6E9F6B" stroke="#25392E" stroke-width="3" stroke-linejoin="round"/><path d="M42 31C50 22 58 18 64 20" fill="none" stroke="#AEC5A2" stroke-width="1.6" stroke-linecap="round"/></g>
@@ -578,6 +595,7 @@
 </g>
 <g id="legL" style="transform-origin:33px 93px"><path d="M33 93L31 105" stroke="#25392E" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="29" cy="106.5" rx="6.5" ry="3.6" fill="#3A5C48" stroke="#25392E" stroke-width="1.6"/></g>
 <g id="legR" style="transform-origin:47px 93px"><path d="M47 93L49 105" stroke="#25392E" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="51" cy="106.5" rx="6.5" ry="3.6" fill="#3A5C48" stroke="#25392E" stroke-width="1.6"/></g>
+</g>
 <g id="emoX"></g></svg></div></div></div>
 <div class="leafs" id="leafs" aria-hidden="true"></div>
 

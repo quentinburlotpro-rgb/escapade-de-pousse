@@ -43,7 +43,7 @@ if (!reduce) { const ts = $$('.bt'); let k = 1; setInterval(() => { k = k % 4 + 
 /* ---------- mascotte ---------- */
 const bubble = $('#bubble');
 let curEmo = '';
-function emo(k) { if (!k || k === curEmo || !EMO[k]) return; curEmo = k; const [e, m, x] = EMO[k]; $('#eyes').innerHTML = e; if (hasG) gsap.set('#eyes', { scaleY: 1 }); $('#mouth').innerHTML = m; $('#emoX').innerHTML = x; if (hasG && !reduce) gsap.fromTo('#emoX', { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: .35 }); }
+function emo(k) { if (!k || k === curEmo || !EMO[k]) return; curEmo = k; const [e, m, x] = EMO[k]; $('#eyes').innerHTML = e; if (hasG) gsap.set('#eyes', { scaleY: 1 }); $('#mouth').innerHTML = m; $('#emoX').innerHTML = x; if (hasG && !reduce) { gsap.fromTo('#emoX', { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: .35 }); hop(); } }
 
 /* avion qui tourne autour de la planète en suivant l'anneau */
 {
@@ -66,39 +66,68 @@ function emo(k) { if (!k || k === curEmo || !EMO[k]) return; curEmo = k; const [
     if (reduce) place(T / 4); else { const loop = (t) => { place(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   }
 }
+/* ---------- Pousse : la mascotte qui suit le scroll ---------- */
 function sayNow() {
   const line = innerHeight * .45; let cur = null;
   for (const s of document.querySelectorAll('section[data-say]')) { const r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) cur = s; }
   if (cur) { say(cur.dataset.say); emo(cur.dataset.emo); }
 }
 { let t = false; addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; sayNow(); }); } }, { passive: true }); addEventListener('resize', sayNow); addEventListener('load', sayNow); }
-let fitBubble = () => {};
-function say(t) { if (bubble.textContent === t) return; bubble.textContent = t; fitBubble(); if (hasG && !reduce) gsap.fromTo(bubble, { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, ease: 'back.out(2.5)', overwrite: true }); }
+
+/* la bulle s'ouvre à chaque nouvelle phrase puis se range, pour ne pas cacher le texte */
+let fitBubble = () => {}, hop = () => {}, bubbleTimer;
+const BUBBLE_MS = 5200;
+function showBubble() {
+  clearTimeout(bubbleTimer); fitBubble();
+  if (!hasG || reduce) return;
+  gsap.fromTo(bubble, { scale: .6, opacity: 0, y: 6 }, { scale: 1, opacity: 1, y: 0, duration: .4, ease: 'back.out(2.5)', overwrite: true });
+  bubbleTimer = setTimeout(() => gsap.to(bubble, { scale: .7, opacity: 0, y: 6, duration: .3, ease: 'power2.in', overwrite: true }), BUBBLE_MS + bubble.textContent.length * 25);
+}
+function say(t) { if (bubble.textContent === t) return; bubble.textContent = t; showBubble(); }
+
 if (hasG && !reduce) {
-  const mW = $('#mWrap'), mSvg = $('#mSvg');
-  const moveX = gsap.quickTo(mW, 'x', { duration: .45, ease: 'power3.out', modifiers: { x: (v) => Math.round(parseFloat(v)) + 'px' } });
-  const walk = gsap.timeline({ repeat: -1, paused: true, defaults: { duration: .16, ease: 'sine.inOut' } })
-    .to('#legL', { rotate: 26 }).to('#legR', { rotate: -26 }, '<').to('#mBody', { y: -2.5 }, '<').to('#armL', { rotate: -18 }, '<')
-    .to('#legL', { rotate: -26 }).to('#legR', { rotate: 26 }, '<').to('#mBody', { y: 0 }, '<').to('#armL', { rotate: 18 }, '<');
-  let lastY = scrollY, dir = 1, idle, ticking = false;
-  let mascotX = 0;
+  const mW = $('#mWrap'), mSvg = $('#mSvg'), flip = $('#mFlip'), shadow = $('.shadow', mW);
+  const legL = $('#legL'), legR = $('#legR'), armL = $('#armL'), body = $('#mBody');
+  let x = 0, target = 0, face = 1, phase = 0, amt = 0, still = 0, hopping = false;
+  const progress = () => { const max = document.documentElement.scrollHeight - innerHeight; return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0; };
   /* garde la bulle entière à l'écran ; la pointe reste au-dessus de Pousse */
   fitBubble = () => {
-    const w = bubble.offsetWidth, x = mascotX, right = bubble.classList.contains('r');
-    const shift = right ? Math.max(0, 8 - (x + 54 - w)) : Math.min(0, innerWidth - 8 - (x + 46 + w));
+    const w = bubble.offsetWidth, right = bubble.classList.contains('r');
+    const shift = right ? Math.max(0, 8 - (target + 54 - w)) : Math.min(0, innerWidth - 8 - (target + 46 + w));
     bubble.style.translate = shift + 'px 0'; bubble.style.setProperty('--ax', -shift + 'px');
   };
-  const place = () => { const max = document.documentElement.scrollHeight - innerHeight; const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0; mascotX = Math.round(p * (innerWidth - 100)); moveX(mascotX); bubble.classList.toggle('r', p > .7); fitBubble(); };
-  const onScroll = () => {
-    const dy = scrollY - lastY; lastY = scrollY; place();
-    if (Math.abs(dy) < 1) return;
-    const nd = dy > 0 ? 1 : -1; if (nd !== dir) { dir = nd; mSvg.classList.toggle('left', dir < 0); }
-    walk.timeScale(Math.min(2.6, .8 + Math.abs(dy) / 40)); if (!walk.isActive()) walk.play();
-    clearTimeout(idle); idle = setTimeout(() => { walk.pause(); gsap.to('#legL, #legR, #armL', { rotate: 0, duration: .2 }); gsap.to('#mBody', { y: 0, duration: .2 }); }, 140);
+  const aim = () => { const p = progress(); target = Math.round(p * (innerWidth - 100)); const r = p > .7; if (bubble.classList.contains('r') !== r) bubble.classList.toggle('r', r); fitBubble(); };
+  addEventListener('scroll', aim, { passive: true }); addEventListener('resize', aim); aim(); x = target;
+
+  /* marche pilotée par le déplacement réel : les pieds avancent au rythme du corps, sans glisser */
+  gsap.ticker.add((time, dt) => {
+    const k = 1 - Math.exp(-dt / 140), maxStep = .9 * dt, dx = Math.max(-maxStep, Math.min(maxStep, (target - x) * k));
+    x += dx; if (Math.abs(target - x) < .3) x = target;
+    const speed = Math.abs(dx) / Math.max(dt, 1);
+    amt += ((speed > .02 ? Math.min(1, speed / .25 + .35) : 0) - amt) * Math.min(1, dt / 90);
+    if (Math.abs(dx) > .15) { const f = dx > 0 ? 1 : -1; if (f !== face) { face = f; gsap.to(flip, { scaleX: face, duration: .22, ease: 'power2.out', transformOrigin: '40px 56px' }); } }
+    phase += Math.min(Math.abs(dx) * .085, .5);
+    still = amt < .05 ? still + dt : 0;
+    const s = Math.sin(phase), breathe = still > 900 ? Math.sin(time * 2.4) * .018 : 0;
+    gsap.set(mW, { x: Math.round(x) });
+    gsap.set(legL, { rotate: s * 28 * amt }); gsap.set(legR, { rotate: -s * 28 * amt }); gsap.set(armL, { rotate: -s * 20 * amt });
+    gsap.set(body, { y: -Math.abs(s) * 3 * amt, scaleY: 1 + breathe, scaleX: 1 - breathe * .6, transformOrigin: '40px 95px', rotate: amt * 3 });
+  });
+
+  /* petit saut de joie quand l'humeur change ou quand on touche Pousse */
+  hop = () => {
+    if (hopping) return; hopping = true;
+    gsap.timeline({ onComplete: () => { hopping = false; } })
+      .to(mSvg, { scaleY: .88, scaleX: 1.08, duration: .09, transformOrigin: '50% 100%', ease: 'power1.out' })
+      .to(mSvg, { y: -22, scaleY: 1.06, scaleX: .96, duration: .22, ease: 'power2.out' })
+      .to(shadow, { scale: .6, opacity: .5, duration: .22, ease: 'power2.out' }, '<')
+      .to(mSvg, { y: 0, scaleY: 1, scaleX: 1, duration: .32, ease: 'bounce.out' })
+      .to(shadow, { scale: 1, opacity: 1, duration: .32, ease: 'bounce.out' }, '<');
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
-  addEventListener('resize', place); place();
-  gsap.set('#eyes', { scaleY: 1, transformOrigin: '40px 62px' }); gsap.timeline({ repeat: -1, repeatDelay: 3.4, delay: 2 }).to('#eyes', { scaleY: .1, duration: .07, ease: 'none' }).to('#eyes', { scaleY: 1, duration: .07, ease: 'none' });
+  mSvg.addEventListener('click', () => { hop(); showBubble(); });
+
+  gsap.set('#eyes', { scaleY: 1, transformOrigin: '40px 62px' });
+  gsap.timeline({ repeat: -1, repeatDelay: 3.4, delay: 2 }).to('#eyes', { scaleY: .1, duration: .07, ease: 'none' }).to('#eyes', { scaleY: 1, duration: .07, ease: 'none' });
   gsap.to('#leafR', { rotate: 7, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
 }
 
@@ -257,18 +286,6 @@ function scramble(el, target, done) {
   const abc = 'abcdefghijklmnopqrstuvwxyzåäö'; let f = 0;
   const id = setInterval(() => { el.textContent = target.split('').map((ch, i) => (i < f / 3 ? ch : abc[Math.floor(Math.random() * abc.length)])).join(''); if (++f > target.length * 3) { clearInterval(id); el.textContent = target; done && done(); } }, 45);
 }
-
-/* ---------- vote train de nuit ---------- */
-let voted = store.get('pousse-vote', false);
-const paintVote = () => { $('#vCount').textContent = voted ? '1' : '0'; $('#voteBtn').setAttribute('aria-pressed', String(voted)); $('#voteBtn').textContent = voted ? 'C’est noté, bon voyage !' : 'Je teste le train de nuit pour la première fois !'; };
-paintVote();
-$('#voteBtn').addEventListener('click', () => {
-  voted = !voted; store.set('pousse-vote', voted); paintVote();
-  if (!voted) return; say('Youpi, on part ensemble cette nuit !');
-  if (!hasG || reduce) return;
-  gsap.fromTo('#vCount', { scale: 2.2, rotate: -12 }, { scale: 1, rotate: 0, duration: .8, ease: 'elastic.out(1,.4)' });
-  leafBurst($('#voteBtn'));
-});
 
 /* ---------- valise ---------- */
 const bag = new Set();
@@ -442,7 +459,18 @@ if (hasG) {
       .to('#mFade', { opacity: 1, y: 0, duration: .3 }, 2.5);
     gsap.to('#wins rect', { opacity: .4, duration: .7, stagger: { each: .14, repeat: -1, yoyo: true } });
     ScrollTrigger.create({ trigger: '#flyg', start: 'top 75%', once: true, onEnter: () => scramble($('#flyg'), 'flygskam', () => setTimeout(() => { $('#flygT').textContent = '… mais aujourd’hui on parle surtout de tågskryt : la fierté de prendre le train.'; scramble($('#flyg'), 'tågskryt'); }, 1400)) });
-    gsap.from('.duel > div', { y: 60, opacity: 0, stagger: .15, duration: .8, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.duel', start: 'top 80%' } });
+    { /* hier, aujourd'hui : la carte « hier » arrive, la flèche tourne, puis les lignes de nuit s'allument une à une */
+      const n = { v: 2 }, nEl = $('#duelN');
+      gsap.timeline({ scrollTrigger: { trigger: '.duel', start: 'top 78%' } })
+        .from('.dc.old', { x: -70, opacity: 0, rotate: -7, duration: .7, ease: 'back.out(1.4)' })
+        .from('.dc.old .tl li', { x: -18, opacity: 0, stagger: .1, duration: .4, ease: 'power2.out' }, '-=.35')
+        .from('.dc.old .lc i', { scale: 0, stagger: .03, duration: .3, ease: 'back.out(3)' }, '-=.2')
+        .from('.vsb', { scale: 0, rotate: '-=200', duration: .6, ease: 'back.out(2)' }, '-=.15')
+        .from('.dc.new', { x: 70, opacity: 0, rotate: 7, duration: .7, ease: 'back.out(1.4)' }, '-=.25')
+        .from('.dc.new .tl li', { x: 18, opacity: 0, stagger: .1, duration: .4, ease: 'power2.out' }, '-=.35')
+        .from('.dc.new .lc i.on', { scale: 0, opacity: 0, stagger: .07, duration: .35, ease: 'back.out(3)' }, '-=.1')
+        .fromTo(n, { v: 2 }, { v: 10, duration: .7, ease: 'none', onUpdate: () => { nEl.textContent = Math.round(n.v); } }, '<');
+    }
     ScrollTrigger.create({ trigger: '#items', start: 'top 90%', once: true, onEnter: () => gsap.fromTo('.item', { scale: .4, opacity: 0, rotate: () => gsap.utils.random(-20, 20) }, { scale: 1, opacity: 1, rotate: 0, stagger: .05, duration: .5, ease: 'back.out(2)', clearProps: 'transform,opacity' }) });
     ScrollTrigger.create({ trigger: '#photos .ph', start: 'top 70%', once: true, onEnter: () => photos(true) });
     gsap.from('#cloud .snap', { y: 24, opacity: 0, stagger: .04, duration: .45, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '#cloud', start: 'top 90%', once: true } });
