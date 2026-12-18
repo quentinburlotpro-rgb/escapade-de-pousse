@@ -399,6 +399,14 @@ function photos(anim) {
   $('#phNetT').textContent = PH.net === 'wifi' ? 'Wi-Fi' : '4G';
   $('#phNv').textContent = n; $('#phVv').textContent = v + ' min'; $('#phDv').textContent = d + (d > 1 ? ' jours' : ' jour');
   $('#phGo').textContent = fr(go, go < 10 ? 1 : 0) + ' Go'; $('#phKg').textContent = fr(kg, kg < 10 ? 2 : 1) + ' kg'; $('#balL').textContent = fr(kg, kg < 10 ? 2 : 1) + ' kg';
+  /* répartition photos / vidéos et conseil du moment */
+  const gP = d * n * PH.photoMo / 1000, sP = go > 0 ? gP / go : 0, pct = (x) => Math.round(x * 100) + ' %';
+  $('#mixP').style.width = sP * 100 + '%'; $('#mixV').style.width = (go > 0 ? (1 - sP) * 100 : 0) + '%';
+  $('#mixV').classList.toggle('solo', sP === 0); $('#mixPv').textContent = go > 0 ? pct(sP) : '–'; $('#mixVv').textContent = go > 0 ? pct(1 - sP) : '–';
+  $('#phTip').textContent = go === 0 ? 'Rien envoyé : ton forfait respire, la planète aussi.'
+    : sP < .5 && v > 0 ? '1 minute de vidéo 4K pèse autant que ' + fr(PH.videoMoMin / PH.photoMo) + ' photos. Les vidéos font l’essentiel du poids.'
+    : PH.net === '4g' ? 'Astuce : attends le Wi-Fi de l’hébergement pour envoyer, c’est environ 3 fois moins d’énergie.'
+    : 'Bien joué : en Wi-Fi, le même séjour pèse environ 3 fois moins.';
   $('#phTrain').textContent = km < 1 ? 'Presque rien : bravo pour la sobriété !' : 'Tes envois pèsent autant que ' + fr(km) + ' km en TGV.';
   const fill = Math.min(1, go / 60), h = 150 * fill, ang = Math.max(-16, Math.min(16, (kg - PH.ref) / PH.ref * 14));
   if (hasG && !reduce && anim) {
@@ -416,8 +424,6 @@ let phSaid = 0;
 photos(false);
 
 $$('[data-net]').forEach((b) => b.addEventListener('click', () => { PH.net = b.dataset.net; $$('[data-net]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); photos(true); say(PH.net === 'wifi' ? 'En Wi-Fi, c’est environ 3 fois moins !' : 'En 4G, ça pèse plus lourd.'); }));
-$$('[data-prof]').forEach((b) => b.addEventListener('click', () => { const [n, v, d] = b.dataset.prof.split(',').map(Number); $('#phN').value = n; $('#phV').value = v; $('#phD').value = d; $$('[data-prof]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); const kg = photos(true); say(kg > PH.ref ? 'Ta pellicule pèse plus lourd qu’un Paris–Lyon en TGV !' : 'Plus léger que le train, joli !'); }));
-['#phN', '#phV', '#phD'].forEach((q) => $(q).addEventListener('input', () => $$('[data-prof]').forEach((x) => x.setAttribute('aria-pressed', 'false'))));
 
 const tag = { doublon: 'Doublon', flou: 'Floue', noir: 'Photo de poche' };
 /* 5 souvenirs uniques + 7 albums inutiles : après le ménage, plus aucune photo en double */

@@ -459,15 +459,19 @@
 </div>
 
 <div class="grid2 ph" style="margin-top:40px">
-<div class="panel" style="color:var(--ink)">
-<p class="items-h">Tes vacances en photos</p>
-<div class="phx"><div class="phg seg" role="group" aria-label="Profil de voyageur"><span>Profil</span><button class="btn" data-prof="20,0,7" aria-pressed="false">Minimaliste</button><button class="btn" data-prof="60,5,14" aria-pressed="true">Classique</button><button class="btn" data-prof="200,20,21" aria-pressed="false">Vlogueur</button></div><div class="phg seg" role="group" aria-label="Réseau utilisé"><span>J'envoie en</span><button class="btn" data-net="4g" aria-pressed="true">4G / 5G</button><button class="btn" data-net="wifi" aria-pressed="false">Wi-Fi</button></div></div>
+<div class="panel phc" style="color:var(--ink)">
+<div class="phtop"><p class="items-h">Tes vacances en photos</p><div class="phg seg" role="group" aria-label="Réseau utilisé"><span>J'envoie en</span><button class="btn" data-net="4g" aria-pressed="true">4G / 5G</button><button class="btn" data-net="wifi" aria-pressed="false">Wi-Fi</button></div></div>
 <div class="ctl"><label for="phN">Photos par jour <span id="phNv">60</span></label><input type="range" class="rng" id="phN" min="0" max="200" step="5" value="60"></div>
 <div class="ctl"><label for="phV">Minutes de vidéo 4K par jour <span id="phVv">5 min</span></label><input type="range" class="rng" id="phV" min="0" max="30" step="1" value="5"></div>
 <div class="ctl"><label for="phD">Durée du séjour <span id="phDv">14 jours</span></label><input type="range" class="rng" id="phD" min="1" max="21" step="1" value="14"></div>
+<div class="phres" aria-live="polite">
 <div class="phone">
 <svg viewBox="0 0 126 226" aria-hidden="true"><rect x="12" y="12" width="108" height="208" rx="22" fill="#25392E"/><rect x="6" y="6" width="108" height="208" rx="22" fill="#F7F0E1" stroke="#25392E" stroke-width="5"/><rect x="18" y="30" width="84" height="150" rx="10" fill="#3A5C48" stroke="#25392E" stroke-width="3"/><rect id="phFill" x="18" y="180" width="84" height="0" rx="8" fill="#AEC5A2"/><rect x="18" y="30" width="84" height="150" rx="10" fill="none" stroke="#25392E" stroke-width="3"/><rect x="46" y="14" width="28" height="7" rx="3.5" fill="#3A5C48" stroke="#25392E" stroke-width="2.5"/><rect x="44" y="190" width="32" height="9" rx="4.5" fill="#AEC5A2" stroke="#25392E" stroke-width="2.5"/><path d="M26 44 Q26 38 32 37" stroke="#AEC5A2" stroke-width="3" fill="none" stroke-linecap="round"/><g id="phCam" stroke="#25392E" stroke-width="3" fill="#F7F0E1"><rect x="38" y="88" width="44" height="32" rx="6"/><circle cx="60" cy="104" r="9"/><circle cx="60" cy="104" r="3.5" fill="#EDCB6E"/></g></svg>
-<div><p class="gbig" id="phGo">28 Go</p><p style="font-size:16px;margin-top:6px">envoyés en <span id="phNetT">4G</span> pendant le séjour</p><p style="font-size:16px;margin-top:4px">soit <b id="phKg">1,4 kg</b> de CO2e pour le réseau</p></div>
+<div class="phnum"><p class="gbig" id="phGo">28 Go</p><p class="phsub">envoyés en <span id="phNetT">4G</span> pendant le séjour</p><p class="phco2">≈ <b id="phKg">1,4 kg</b> de CO2e pour le réseau</p></div>
+</div>
+<div class="mix" aria-hidden="true"><i id="mixP"></i><i id="mixV"></i></div>
+<p class="mixl"><span class="kp">Photos <b id="mixPv">–</b></span><span class="kv">Vidéos 4K <b id="mixVv">–</b></span></p>
+<p class="phtip" id="phTip"></p>
 </div>
 </div>
 <div class="scale">
