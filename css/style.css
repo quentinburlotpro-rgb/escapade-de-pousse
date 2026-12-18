@@ -544,3 +544,5 @@ body>:is(section,header,footer),main>section{overflow-x:clip}
 .tip b,.tip span{display:block;opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s}
 .tip.on b{opacity:1;transform:none;transition-delay:.08s}.tip.on span{opacity:1;transform:none;transition-delay:.18s}
 @media (prefers-reduced-motion:reduce){.tip,.tip b,.tip span{transition:none}}
+
+.handle span svg{display:block;width:44%;height:auto;pointer-events:none}
